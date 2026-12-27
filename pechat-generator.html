@@ -2,444 +2,264 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Генератор мокрой печати — Мастерская геральдики Ники Алексеевой</title>
+<title>Генератор сургучной печати — Мастерская геральдики Ники Алексеевой</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@700&family=PT+Serif:wght@700&family=Caveat:wght@700&family=Neucha&display=swap">
 <style>
-  body{background:#18181b;color:#eee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;padding:18px;margin:0}
-  .layout{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+  :root{
+    --bg-deep:#14120f; --bg-panel:#1c1915; --bg-elevated:#24201a;
+    --text-main:#efe9df; --text-muted:#a89f92;
+    --accent:#c9a96a; --accent-hover:#e0bd7a; --border:#2e2a24;
+  }
+  body{background:var(--bg-deep);color:var(--text-main);font-family:"PT Serif",Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;padding:18px;margin:0}
+  .page-wrap{max-width:1240px;margin:0 auto;padding:32px 24px 64px;width:100%;box-sizing:border-box}
+  .breadcrumbs{font-size:13px;color:var(--text-muted);letter-spacing:.04em;margin-bottom:22px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .breadcrumbs a{color:var(--text-muted);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s,color .15s}
+  .breadcrumbs a:hover{color:var(--accent);border-color:var(--accent)}
+  .breadcrumbs .sep{margin:0 8px;opacity:.5}
+  .page-header{text-align:center;margin-bottom:28px}
+  .page-header h1{font-size:clamp(24px,3.6vw,38px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-main);margin:0 0 8px}
+  .page-header .subtitle{font-size:clamp(14px,1.5vw,17px);color:var(--accent);font-style:italic;margin:0 0 6px}
+  .page-header .lead{max-width:740px;margin:0 auto;font-size:14px;line-height:1.55;color:var(--text-muted);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .layout{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:flex-start;width:100%}
   .left-col{display:flex;flex-direction:column;gap:14px;width:526px}
-  .canvas-box{background:repeating-conic-gradient(#3a3a40 0% 25%,#2c2c30 0% 50%) 50%/26px 26px;padding:8px;border-radius:14px;box-shadow:0 12px 35px rgba(0,0,0,.65);width:100%;box-sizing:border-box}
+  .canvas-box{background:repeating-conic-gradient(#2a2620 0% 25%,#232019 0% 50%) 50%/26px 26px;padding:8px;border-radius:14px;box-shadow:0 12px 35px rgba(0,0,0,.65);width:100%;box-sizing:border-box}
   canvas{width:510px;height:510px;display:block;border-radius:8px}
-  .panel{width:365px;max-height:92vh;overflow-y:auto;background:#242428;padding:16px;border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px}
+  .panel{width:365px;max-height:92vh;overflow-y:auto;background:var(--bg-panel);padding:16px;border-radius:14px;border:1px solid var(--border);box-shadow:0 8px 25px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text-main)}
   .panel::-webkit-scrollbar{width:8px}.panel::-webkit-scrollbar-thumb{background:#454550;border-radius:4px}
-  h3{margin:0 0 4px;font-size:16px;color:#d7e3ff}
-  .btn{background:#2f4f9f;color:#fff;border:none;padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px;text-align:center;transition:.15s}
-  .btn:hover{background:#3f63c4}.btn.secondary{background:#3b3b44}.btn.secondary:hover{background:#4d4d58}.btn.primary{background:#2b45a0;font-size:15px}
+  .panel. btn{display: block;width: 100%;text-align: center;box-sizing: border-box;}
+  h3{margin:0 0 4px;font-size:15px;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+  .btn{background:var(--bg-elevated);color:var(--text-main);border:1px solid var(--border);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13.5px;text-align:center;transition:.15s}
+  .btn:hover{background:#2e2a24}
+  .btn.secondary{background:var(--bg-elevated)}
+  .btn.primary{background:var(--accent);color:#14120f;font-size:14.5px;border:none}
+  .btn.primary:hover{background:var(--accent-hover)}
   input[type=file]{display:none}
-  .row{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:#ccc}.row span{display:flex;justify-content:space-between}
-  input[type=range]{width:100%;accent-color:#4c6fe0}
+  .row{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--text-muted)}
+  .row span{display:flex;justify-content:space-between}
+  input[type=range]{width:100%;accent-color:var(--accent)}
   input[type=color]{width:42px;height:26px;border:none;background:none;cursor:pointer}
-  input[type=text]{width:100%;background:#2e2e36;color:#eee;border:1px solid #3a3a40;border-radius:6px;padding:6px 8px;font-size:12.5px;box-sizing:border-box;font-family:inherit}
-  input[type=text]:focus{outline:none;border-color:#2f4f9f}
-  .hint{font-size:11.5px;color:#999;line-height:1.4}
-  .checkbox{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
-  .sep{height:1px;background:#3a3a40;margin:5px 0}
-  .group-title{font-size:11.5px;color:#9ab3ff;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
-  .inline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#ccc}
+  input[type=text]{width:100%;background:var(--bg-elevated);color:var(--text-main);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12.5px;box-sizing:border-box;font-family:inherit}
+  input[type=text]:focus{outline:none;border-color:var(--accent)}
+  .hint{font-size:11.5px;color:var(--text-muted);line-height:1.4}
+  .checkbox{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;color:var(--text-main)}
+  .sep{height:1px;background:var(--border);margin:5px 0}
+  .group-title{font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .inline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--text-main)}
   .swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:2px}
   .swatch{width:28px;height:28px;border-radius:50%;border:2px solid #555;cursor:pointer;padding:0;transition:.12s;box-shadow:inset 0 2px 4px rgba(255,255,255,.25),0 2px 4px rgba(0,0,0,.4)}
-  .swatch:hover{border-color:#d7e3ff;transform:scale(1.1)}
-  select{background:#2e2e36;color:#eee;border:1px solid #3a3a40;border-radius:6px;padding:6px 8px;font-size:12.5px;width:100%;font-family:inherit}
-  select:focus{outline:none;border-color:#2f4f9f}
-  .ad-card{background:#242428;border-radius:14px;padding:16px 16px 8px;box-shadow:0 8px 25px rgba(0,0,0,.45);width:100%;box-sizing:border-box}
-  .ad-title{font-size:16px;font-weight:700;color:#d7e3ff}
-  .ad-sub{font-size:13px;color:#9a9aa4;margin:4px 0 10px}
+  .swatch:hover{border-color:var(--accent);transform:scale(1.1)}
+  select{background:var(--bg-elevated);color:var(--text-main);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12.5px;width:100%;font-family:inherit}
+  select:focus{outline:none;border-color:var(--accent)}
+  .ad-card{background:var(--bg-panel);border-radius:14px;padding:16px 16px 8px;border:1px solid var(--border);box-shadow:0 8px 25px rgba(0,0,0,.45);width:100%;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .ad-title{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+  .ad-sub{font-size:13px;color:var(--text-muted);margin:4px 0 10px}
   .ad-item{display:flex;align-items:flex-start;gap:12px;padding:9px 10px;border-radius:9px;text-decoration:none;color:inherit;transition:background .15s}
-  .ad-item:hover{background:#2e2e35}
-  .ad-ico{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2e2e36;font-size:17px}
+  .ad-item:hover{background:var(--bg-elevated)}
+  .ad-ico{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg-elevated);font-size:17px}
   .ad-body{display:flex;flex-direction:column;gap:2px}
-  .ad-name{font-size:14px;color:#f0f0f4;font-weight:600}
-  .ad-desc{font-size:12.5px;color:#9a9aa4;line-height:1.35}
-  .ad-sep{height:1px;background:#3a3a40;margin:8px 0 6px}
-
-  /* Скрытие генерирующих групп при активном макете */
+  .ad-name{font-size:14px;color:var(--text-main);font-weight:600}
+  .ad-desc{font-size:12.5px;color:var(--text-muted);line-height:1.35}
+  .ad-desc a{color:var(--accent);text-decoration:none}
+  .ad-desc a:hover{text-decoration:underline}
+  .ad-sep{height:1px;background:var(--border);margin:8px 0 6px}
+  .page-footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);text-align:center;font-size:12.5px;color:var(--text-muted);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .page-footer a{color:var(--accent);text-decoration:none}
+  .page-footer a:hover{text-decoration:underline}
   body.layout-mode .gen-only{display:none !important}
+  @media (max-width:720px){ .page-wrap{padding:18px 12px 44px} .left-col{width:100%} canvas{width:100%;height:auto} }
+  .panel .btn,
+  .panel button.btn {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  
 </style>
 </head>
 <body>
-
-<!-- ===== Шапка страницы в стиле сайта «Ловушка суверена» ===== -->
-<style>
-  /* Палитра сайта «Ловушка суверена» */
-  :root {
-    --bg-deep: #14120f;          /* глубокий угольный фон */
-    --bg-panel: #1c1915;         /* панели чуть светлее */
-    --bg-elevated: #24201a;
-    --text-main: #efe9df;        /* основной светлый текст */
-    --text-muted: #a89f92;       /* приглушённый */
-    --accent: #c9a96a;           /* золотисто-бежевый акцент (как кнопка на сайте) */
-    --accent-hover: #e0bd7a;
-    --border: #2e2a24;
-  }
-
-  body {
-    background: var(--bg-deep);
-    color: var(--text-main);
-    font-family: "PT Serif", Georgia, "Times New Roman", serif;
-    margin: 0;
-  }
-
-  /* Контейнер-обёртка для всего содержимого генератора */
-  .page-wrap {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 32px 24px 64px;
-  }
-
-  /* Хлебные крошки */
-  .breadcrumbs {
-    font-size: 13px;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-    margin-bottom: 28px;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .breadcrumbs a {
-    color: var(--text-muted);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color .15s, color .15s;
-  }
-  .breadcrumbs a:hover { color: var(--accent); border-color: var(--accent); }
-  .breadcrumbs .sep { margin: 0 8px; opacity: .5; }
-
-  /* Заголовок страницы */
-  .page-header {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-  .page-header h1 {
-    font-size: clamp(28px, 4vw, 44px);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-main);
-    margin: 0 0 10px;
-  }
-  .page-header .subtitle {
-    font-size: clamp(15px, 1.6vw, 19px);
-    color: var(--accent);
-    font-style: italic;
-    margin: 0 0 6px;
-  }
-  .page-header .lead {
-    max-width: 720px;
-    margin: 0 auto;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--text-muted);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-
-  /* Ссылки и кнопки в стиле сайта */
-  .btn-site {
-    display: inline-block;
-    background: var(--accent);
-    color: #14120f;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 14px 28px;
-    border: none;
-    border-radius: 2px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background .15s, transform .1s;
-  }
-  .btn-site:hover { background: var(--accent-hover); }
-  .btn-site:active { transform: translateY(1px); }
-
-  .btn-site-outline {
-    display: inline-block;
-    background: transparent;
-    color: var(--accent);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 13px 27px;
-    border: 1px solid var(--accent);
-    border-radius: 2px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background .15s, color .15s;
-  }
-  .btn-site-outline:hover { background: var(--accent); color: #14120f; }
-
-  /* Панель настроек генератора — перекрашиваем под стиль сайта */
-  .panel {
-    background: var(--bg-panel) !important;
-    color: var(--text-main) !important;
-    border: 1px solid var(--border);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .panel h3 { color: var(--accent) !important; }
-  .panel .group-title { color: var(--accent) !important; }
-  .panel .row { color: var(--text-muted) !important; }
-  .panel input[type=text],
-  .panel select {
-    background: var(--bg-elevated) !important;
-    color: var(--text-main) !important;
-    border: 1px solid var(--border) !important;
-  }
-  .panel input[type=range] { accent-color: var(--accent) !important; }
-  .panel .btn.primary {
-    background: var(--accent) !important;
-    color: #14120f !important;
-  }
-  .panel .btn.primary:hover { background: var(--accent-hover) !important; }
-  .panel .btn.secondary {
-    background: var(--bg-elevated) !important;
-    color: var(--text-main) !important;
-    border: 1px solid var(--border);
-  }
-  .panel .btn.secondary:hover { background: #2e2a24 !important; }
-  .panel .btn { background: var(--bg-elevated); color: var(--text-main); }
-  .panel .btn:hover { background: #2e2a24; }
-  .panel .hint { color: var(--text-muted) !important; }
-
-  /* Рекламная карточка — тоже в стиле */
-  .ad-card {
-    background: var(--bg-panel) !important;
-    color: var(--text-main) !important;
-    border: 1px solid var(--border);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .ad-title { color: var(--accent) !important; }
-  .ad-sub { color: var(--text-muted) !important; }
-  .ad-name { color: var(--text-main) !important; }
-  .ad-desc { color: var(--text-muted) !important; }
-  .ad-item:hover { background: var(--bg-elevated) !important; }
-  .ad-ico { background: var(--bg-elevated) !important; }
-
-  /* Подвал */
-  .page-footer {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-size: 13px;
-    color: var(--text-muted);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .page-footer a { color: var(--accent); text-decoration: none; }
-  .page-footer a:hover { text-decoration: underline; }
-
-  @media (max-width: 720px) {
-    .page-wrap { padding: 20px 14px 48px; }
-    .page-header { margin-bottom: 28px; }
-  }
-</style>
-
 <div class="page-wrap">
 
-  <nav class="breadcrumbs" aria-label="Хлебные крошки">
-    <a href="/">Главная</a>
-    <span class="sep">/</span>
-    <a href="/master-geraldiki/">Мастерская геральдики</a>
-    <span class="sep">/</span>
-    <span>Генератор мокрой печати</span>
-  </nav>
-
   <header class="page-header">
-    <h1>Генератор мокрой печати</h1>
+    <h1>Генератор сургучной печати</h1>
     <p class="subtitle">Мастерская геральдики Ники Алексеевой</p>
     <p class="lead">
-      Онлайн-конструктор круглых и овальных печатей с эффектом чернильного оттиска.
-      Настройте кольца, текст по дуге, микротекст, цвет и тип чернил — и скачайте готовый PNG 1020×1020.
+      Онлайн-конструктор сургучных печатей с реалистичной кляксой, подтёками, каплями и тенью. Цвет воска — 24 оттенка или свой. Перламутр, SSS, зерно, поры. Форма — круг, овал, квадрат, прямоугольник. Экспорт PNG 1020×1020.
     </p>
   </header>
 
-
-
   <div class="layout">
-  <div class="left-col">
-    <div class="canvas-box"><canvas id="out" width="1020" height="1020"></canvas></div>
+    <div class="left-col">
+      <div class="canvas-box"><canvas id="out" width="1020" height="1020"></canvas></div>
 
-    <div class="ad-card">
-      <div class="ad-title">Мастерская геральдики</div>
-      <div class="ad-sub">Гербы · печати · бланки · родословные</div>
-
-      <a class="ad-item" href="https://knigi-roda.ru/lovushkasuverena" target="_blank" rel="noopener">
-        <span class="ad-ico">📖</span>
-        <span class="ad-body">
-          <span class="ad-name">Книга «Ловушка суверена»</span>
-          <span class="ad-desc">Куда приводят иллюзии и в чём подвох применения слова «СУВЕРЕН»</span>
-        </span>
-      </a>
-
-      <a class="ad-item" href="https://knigi-roda.ru" target="_blank" rel="noopener">
-        <span class="ad-ico">🎓</span>
-        <span class="ad-body">
-          <span class="ad-name">Курс «Книги Рода»</span>
-          <span class="ad-desc">Практикум по созданию родовой книги и герба</span>
-        </span>
-      </a>
-
-      <a class="ad-item" href="https://t.me/blazon_stamp_form" target="_blank" rel="noopener">
-        <span class="ad-ico">✒️</span>
-        <span class="ad-body">
-          <span class="ad-name">Герб и печать на заказ</span>
-          <span class="ad-desc">Индивидуальная разработка и изготовление</span>
-        </span>
-      </a>
-
-      <div class="ad-sep"></div>
-
-      <a class="ad-item" href="https://vk.com/liveseals" target="_blank" rel="noopener">
-        <span class="ad-ico">💬</span>
-        <span class="ad-body">
-          <span class="ad-name">Группа ВК @liveseals</span>
-          <span class="ad-desc">Примеры работ, новости мастерской, обновления</span>
-        </span>
-      </a>
-
-      <a class="ad-item" href="https://t.me/alexeyevavv" target="_blank" rel="noopener">
-        <span class="ad-ico">✉️</span>
-        <span class="ad-body">
-          <span class="ad-name">Связаться: @alexeyevavv (ВК / Телеграм)</span>
-          <span class="ad-desc">Вопросы, заказы, консультации — <a href="https://vk.com/alexeyevavv" target="_blank" rel="noopener" style="color:#9ab3ff">ВК</a> · <a href="https://t.me/alexeyevavv" target="_blank" rel="noopener" style="color:#9ab3ff">Telegram</a></span>
-        </span>
-      </a>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3>Круглая / овальная печать v3.5</h3>
-    <button class="btn primary" id="dl">Скачать PNG 1020×1020</button>
-    <label class="btn" for="file">Загрузить логотип (Ч/Б)</label>
-    <input type="file" id="file" accept="image/*">
-    <button class="btn secondary" id="resetLogo">Встроенный логотип (лилия)</button>
-    <label class="checkbox"><input type="checkbox" id="invert"> Инвертировать (лого белое на тёмном)</label>
-
-    <div class="sep"></div>
-    <div class="group-title">Свой макет</div>
-    <label class="btn" for="layoutFile">Загрузить свой макет (на всё поле)</label>
-    <input type="file" id="layoutFile" accept="image/*">
-    <button class="btn secondary" id="resetLayout" style="display:none">Сбросить макет (вернуть генератор)</button>
-    <div class="hint" id="layoutInfo">Активен генератор</div>
-
-    <div class="gen-only">
-      <div class="sep"></div>
-      <div class="group-title">Шрифт</div>
-      <div class="inline"><span>Гарнитура</span>
-        <select id="fontFamily">
-          <option value="serif" selected>С засечками (PT Serif)</option>
-          <option value="sans">Рубленый (PT Sans)</option>
-          <option value="cursive">Рукописный (Caveat)</option>
-          <option value="fantasy">Комик (Neucha)</option>
-          <option value="custom">Свой шрифт (.ttf/.otf)</option>
-        </select>
+      <div class="ad-card">
+        <div class="ad-title">Мастерская геральдики</div>
+        <div class="ad-sub">Гербы · печати · бланки · родовые книги</div>
+        <a class="ad-item" href="https://knigi-roda.ru/lovushkasuverena?start=generator4grid" target="_blank" rel="noopener">
+          <span class="ad-ico">📖</span>
+          <span class="ad-body"><span class="ad-name">Книга «Ловушка суверена»</span><span class="ad-desc">От опасных иллюзий власти — к подлинной опоре своего рода.</span></span>
+        </a>
+        <a class="ad-item" href="https://knigi-roda.ru?start=generator4grid" target="_blank" rel="noopener">
+          <span class="ad-ico">🎓</span>
+          <span class="ad-body"><span class="ad-name">Курсы «Книги Рода»</span><span class="ad-desc">Практикум по созданию родовой книги и герба</span></span>
+        </a>
+        <a class="ad-item" href="https://t.me/+aHtctN3TkPIxZmU6" target="_blank" rel="noopener">
+          <span class="ad-ico">✒️</span>
+          <span class="ad-body"><span class="ad-name">Герб, печать, бланк на заказ</span><span class="ad-desc">Индивидуальная разработка</span></span>
+        </a>
+        <a class="ad-item" href="https://vk.com/liveseals?utm_source=generator4grid" target="_blank" rel="noopener">
+          <span class="ad-ico">💬</span>
+          <span class="ad-body"><span class="ad-name">Группа ВК «Геральдическая мастерская Ники Алексеевой»</span><span class="ad-desc">Примеры работ, новости мастерской, обновления</span></span>
+        </a>
+        <a class="ad-item" href="https://t.me/+7aIShfSItH8wZWZi" target="_blank" rel="noopener">
+          <span class="ad-ico">✉️</span>
+          <span class="ad-body"><span class="ad-name">Канал в Тг «Гербы Печати Бланки»</span><span class="ad-desc">Вопросы, заказы, консультации — </span></span>
+        </a>
+        <div class="ad-item" style="cursor: default;">
+       <span class="ad-ico">👤</span>
+       <span class="ad-body">
+         <span class="ad-name">Ника Алексеева @alexeyevavv</span>
+         <span class="ad-desc" style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
+          <a href="https://vk.com/alexeyevavv" target="_blank" rel="noopener" style="color: #e5c17b; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+             ВК
+           </a>
+          <span style="opacity: 0.4;">·</span>
+           <a href="https://t.me/alexeyevavv" target="_blank" rel="noopener" style="color: #e5c17b; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500;">
+             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+             Телеграм
+           </a>
+         </span>
+       </span>
       </div>
-      <label class="btn secondary" for="fontFile">Загрузить свой шрифт</label>
-      <input type="file" id="fontFile" accept=".ttf,.otf,.woff">
-      <div class="hint" id="fontInfo">Используется PT Serif</div>
-    </div>
-
-    <div class="gen-only">
-      <div class="sep"></div>
-      <div class="group-title">Форма печати</div>
-      <div class="inline"><span>Тип</span>
-        <select id="shapeType">
-          <option value="circle">Круглая</option>
-          <option value="oval" selected>Овальная</option>
-        </select>
-      </div>
-      <div class="row" id="ovalWrap"><span>Пропорция овала <b id="vOvalRatio">0.77</b></span><input type="range" id="ovalRatio" min="0.4" max="1" step="0.01" value="0.77"></div>
-    </div>
-
-    <div class="gen-only">
-      <div class="sep"></div>
-      <div class="group-title">Кольца</div>
-      <div class="inline"><span>Количество колец</span>
-        <select id="numRings">
-          <option value="1">1 кольцо</option>
-          <option value="2" selected>2 кольца</option>
-          <option value="3">3 кольца</option>
-        </select>
-      </div>
-      <label class="checkbox"><input type="checkbox" id="showCircles" checked> Показать кольца</label>
-      <div class="row"><span>Толщина кольца 1 <b id="vRingT1">8</b></span><input type="range" id="ringT1" min="0" max="20" step="1" value="8"></div>
-      <div class="row" id="ringT2Wrap"><span>Толщина кольца 2 <b id="vRingT2">6</b></span><input type="range" id="ringT2" min="0" max="20" step="1" value="6"></div>
-      <div class="row" id="ringT3Wrap"><span>Толщина кольца 3 <b id="vRingT3">6</b></span><input type="range" id="ringT3" min="0" max="20" step="1" value="6"></div>
-    </div>
-
-    <div class="gen-only">
-      <div class="sep"></div>
-      <div class="group-title">Текст (по дугам)</div>
-      <label class="checkbox"><input type="checkbox" id="showText" checked> Показать текст</label>
-      <div class="row"><span>Сверху (строка 1)</span><input type="text" id="textTop1" value="МАСТЕРСКАЯ ГЕРАЛЬДИКИ"></div>
-      <div class="row"><span>Снизу (строка 1)</span><input type="text" id="textBottom1" value="НИКИ АЛЕКСЕЕВОЙ"></div>
-      <div id="text2Wrap">
-        <div class="row"><span>Сверху (строка 2)</span><input type="text" id="textTop2" value=""></div>
-        <div class="row"><span>Снизу (строка 2)</span><input type="text" id="textBottom2" value=""></div>
-      </div>
-      <div class="row"><span>Размер текста <b id="vTextSize">1.00</b></span><input type="range" id="textSize" min="0.5" max="1.3" step="0.05" value="1.0"></div>
-      <div class="row"><span>Межбуквенный интервал <b id="vTracking">0.14</b></span><input type="range" id="tracking" min="0" max="0.6" step="0.01" value="0.14"></div>
-      <div class="row"><span>Ширина букв <b id="vStretch">1.00</b></span><input type="range" id="stretch" min="0.70" max="1.30" step="0.02" value="1.00"></div>
-      <div class="row"><span>Сдвиг ВЕРХНЕГО текста <b id="vRadShiftTop">0.00</b></span><input type="range" id="radShiftTop" min="-1" max="1" step="0.02" value="0.00"></div>
-      <div class="row"><span>Сдвиг НИЖНЕГО текста <b id="vRadShiftBot">0.00</b></span><input type="range" id="radShiftBot" min="-1" max="1" step="0.02" value="0.00"></div>
-      <div class="row"><span>Зазор текст-точка (доля полудуги) <b id="vDotGap">2.0%</b></span><input type="range" id="dotGap" min="0" max="0.10" step="0.005" value="0.02"></div>
-      <label class="checkbox"><input type="checkbox" id="showGuides"> Показать направляющие (границы кольца)</label>
-    </div>
-
-    <div class="gen-only">
-      <div class="sep"></div>
-      <div class="group-title">Микротекст (инвертное кольцо)</div>
-      <label class="checkbox"><input type="checkbox" id="showReverseText"> Показать кольцо с инвертным текстом</label>
-      <div class="inline"><span>Положение</span>
-        <select id="revPlace">
-          <option value="outside" selected>Снаружи (над кольцом 1)</option>
-          <option value="inside">Внутри (за кольцом 3 / в поле)</option>
-        </select>
-      </div>
-      <div class="row"><span>Текст (микротекст)</span><input type="text" id="reverseText" value="ЗАЩИТА ОТ ПОДДЕЛКИ · ЗАЩИТА ОТ ПОДДЕЛКИ · "></div>
-      <div class="row"><span>Ширина полосы <b id="vRevWidth">0.28</b></span><input type="range" id="revWidth" min="0.10" max="0.55" step="0.01" value="0.28"></div>
-      <div class="row"><span>Сдвиг по радиусу <b id="vRevShift">0.00</b></span><input type="range" id="revShift" min="-1" max="1" step="0.02" value="0.00"></div>
-      <div class="row"><span>Размер букв микротекста <b id="vRevSize">1.00</b></span><input type="range" id="revSize" min="0.4" max="1.4" step="0.02" value="1.00"></div>
-      <div class="row"><span>Заполнение дуги <b id="vRevFill">1.00</b></span><input type="range" id="revFill" min="0.3" max="1.0" step="0.02" value="1.00"></div>
-      <div class="inline"><span>Ориентация букв</span>
-        <select id="revOrient">
-          <option value="radial" selected>От центра (вертикально)</option>
-          <option value="tangent">По касательной</option>
-        </select>
       </div>
     </div>
 
-    <div class="gen-only">
+    <div class="panel">
+      <h3>Сургучная печать v4.0</h3>
+      <button class="btn primary" id="dl">Скачать PNG 1020×1020</button>
+      <label class="btn" for="file">Загрузить логотип (Ч/Б)</label>
+      <input type="file" id="file" accept="image/*">
+      <button class="btn secondary" id="resetLogo">Встроенный логотип (лилия)</button>
+      <label class="checkbox"><input type="checkbox" id="invert"> Инвертировать (лого белое на тёмном)</label>
+
       <div class="sep"></div>
-      <div class="group-title">Логотип в центре</div>
-      <div class="row"><span>Размер логотипа <b id="vLogoScale">1.00</b></span><input type="range" id="logoScale" min="0.4" max="1.3" step="0.02" value="1.00"></div>
-    </div>
+      <div class="group-title">Свой макет</div>
+      <label class="btn" for="layoutFile">Загрузить свой макет (на всё поле)</label>
+      <input type="file" id="layoutFile" accept="image/*">
+      <button class="btn secondary" id="resetLayout" style="display:none">Сбросить макет (вернуть генератор)</button>
+      <div class="hint" id="layoutInfo">Активен генератор</div>
 
-    <div class="sep"></div>
-    <div class="group-title">Фон</div>
-    <div class="inline"><span>Фон вывода</span>
-      <select id="bgMode"><option value="paper" selected>Бумага</option><option value="transparent">Прозрачный</option><option value="white">Белый</option></select>
-    </div>
-    <div class="inline"><span>Цвет бумаги</span><input type="color" id="paperColor" value="#f2ede3"></div>
+      <div class="gen-only">
+        <div class="sep"></div>
+        <div class="group-title">Шрифт</div>
+        <div class="inline"><span>Гарнитура</span>
+          <select id="fontFamily">
+            <option value="serif" selected>С засечками (PT Serif)</option>
+            <option value="sans">Рубленый (PT Sans)</option>
+            <option value="cursive">Рукописный (Caveat)</option>
+            <option value="fantasy">Комик (Neucha)</option>
+            <option value="custom">Свой шрифт (.ttf/.otf)</option>
+          </select>
+        </div>
+        <label class="btn secondary" for="fontFile" style="display:block; text-align:center; width:100%; margin:8px 0 6px; box-sizing:border-box;">
+          Загрузить свой шрифт
+        </label>
+        <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" style="display:none;">
+        <div class="hint" id="fontInfo">Используется PT Serif</div>
+      </div>
 
-    <div class="sep"></div>
-    <div class="group-title">Чернила</div>
-    <div class="inline"><span>Тип чернил</span>
-      <select id="inkType"><option value="water" selected>Водяные</option><option value="oil">Масляные</option><option value="alcohol">Спиртовые</option></select>
-    </div>
-    <div class="inline"><span>Цвет чернил</span><input type="color" id="inkColor" value="#3d2b8f"></div>
-    <div class="swatches" id="swatches"></div>
-    <div class="row"><span>Свежесть <b id="vWetness">0.70</b></span><input type="range" id="wetness" min="0" max="1" step="0.02" value="0.70"></div>
-    <div class="row"><span>Плотность краски <b id="vDensity">0.92</b></span><input type="range" id="density" min="0.3" max="1" step="0.02" value="0.92"></div>
-    <div class="row"><span>Растекание краёв <b id="vBleed">0.30</b></span><input type="range" id="bleed" min="0" max="1" step="0.02" value="0.30"></div>
-    <div class="row"><span>Неравномерность <b id="vUneven">0.35</b></span><input type="range" id="uneven" min="0" max="1" step="0.02" value="0.35"></div>
-    <div class="row"><span>Фактура резины <b id="vRubber">0.20</b></span><input type="range" id="rubber" min="0" max="1" step="0.02" value="0.20"></div>
-    <div class="row"><span>Проплешины <b id="vPores">0.15</b></span><input type="range" id="pores" min="0" max="1" step="0.02" value="0.15"></div>
+      <div class="sep"></div>
+        <div class="group-title">Текст на печати</div>
+        <label class="checkbox">
+          <input type="checkbox" id="showText" checked>
+          Показывать текст и разделители
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="showCircles" checked>
+          Показывать кольца
+        </label>
+        <div class="row">
+         <span>Текст сверху</span>
+          <input type="text" id="textTop" value="МАСТЕРСКАЯ ГЕРАЛЬДИКИ">
+        </div>
+        <div class="row">
+          <span>Текст снизу</span>
+          <input type="text" id="textBottom" value="НИКИ АЛЕКСЕЕВОЙ">
+        </div>
+        <div class="row">
+          <span>Размер текста <b id="vTextSize">1.00</b></span>
+          <input type="range" id="textSize" min="0.5" max="2.2" step="0.05" value="1.0">
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="showText" checked>
+          Показывать текст
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="showDots" checked>
+          Показывать разделители (кружочки)
+        </label>
 
-    <div class="sep"></div>
-    <div class="group-title">Бумага и оттиск</div>
-    <div class="row"><span>Зерно бумаги <b id="vPaperGrain">0.45</b></span><input type="range" id="paperGrain" min="0" max="1" step="0.02" value="0.45"></div>
-    <div class="row"><span>Пропитка (ореол) <b id="vPaperAbsorb">0.45</b></span><input type="range" id="paperAbsorb" min="0" max="1" step="0.02" value="0.45"></div>
-    <div class="row"><span>Тень давления <b id="vPressure">0.35</b></span><input type="range" id="pressure" min="0" max="1" step="0.02" value="0.35"></div>
-    <div class="row"><span>Толщина линий <b id="vThick">1</b></span><input type="range" id="thick" min="0" max="8" step="1" value="1"></div>
-    <div class="row"><span>Скругление <b id="vSmooth">1</b></span><input type="range" id="smooth" min="1" max="10" step="1" value="1"></div>
-    <div class="row"><span>Чёткость <b id="vSharp">0.85</b></span><input type="range" id="sharp" min="0" max="1" step="0.02" value="0.85"></div>
-    <div class="row"><span>Заполнение поля <b id="vScale">0.77</b></span><input type="range" id="scale" min="0.65" max="0.92" step="0.01" value="0.77"></div>
+      <div class="gen-only">
+        <div class="sep"></div>
+        <div class="group-title">Форма кляксы</div>
+        <button class="btn secondary" id="newShape">🎲 Новая форма (клякса)</button>
+        <button class="btn secondary" id="newDrips">🎲 Случайные капли и подтеки</button>
+        <div class="row"><span>Неровность кляксы <b id="vBlob">0.58</b></span><input type="range" id="blob" min="0" max="1" step="0.02" value="0.58"></div>
+        <div class="row"><span>Сплюснутость / овал <b id="vAsym">0.30</b></span><input type="range" id="asym" min="0" max="1" step="0.02" value="0.30"></div>
+        <div class="row"><span>Подтеки (наплывы) <b id="vDrips">0.45</b></span><input type="range" id="drips" min="0" max="1" step="0.02" value="0.45"></div>
+        <div class="row"><span>Вынос подтеков <b id="vDripLen">0.50</b></span><input type="range" id="dripLen" min="0" max="1" step="0.02" value="0.50"></div>
+        <div class="row"><span>Капли-брызги <b id="vSplatter">0.35</b></span><input type="range" id="splatter" min="0" max="1" step="0.02" value="0.35"></div>
+        <div class="row"><span>Ширина ободка <b id="vRimW">0.24</b></span><input type="range" id="rimW" min="0.14" max="0.42" step="0.01" value="0.24"></div>
+        <div class="row"><span>Высота ободка <b id="vRimH">0.32</b></span><input type="range" id="rimH" min="0.12" max="0.60" step="0.02" value="0.32"></div>
+        <div class="row"><span>Купол ободка <b id="vDome">0.65</b></span><input type="range" id="dome" min="0" max="1" step="0.02" value="0.65"></div>
+      </div>
 
-    <div class="hint">
-      <b>Свой макет:</b> загрузите готовое изображение печати — оно ляжет на всё поле, генератор отключится, а эффекты чернил и бумаги останутся. «Сбросить макет» вернёт генератор.
+      <div class="sep"></div>
+      <div class="group-title">Цвет сургуча</div>
+      <div class="inline"><span>Базовый цвет воска</span><input type="color" id="waxColor" value="#a0141b"></div>
+      <div class="swatches" id="swatches"></div>
+      <label class="checkbox"><input type="checkbox" id="pearl" checked> Перламутр (иридесцентный перелив)</label>
+      <div class="row"><span>Сила перламутра <b id="vPearl">0.55</b></span><input type="range" id="pearlAmt" min="0" max="1" step="0.02" value="0.55"></div>
+
+      <div class="sep"></div>
+      <div class="group-title">Оттиск и логотип</div>
+      <div class="row"><span>Толщина линий <b id="vThick">1</b></span><input type="range" id="thick" min="0" max="10" step="1" value="1"></div>
+      <div class="row"><span>Скругление линий <b id="vSmooth">1</b></span><input type="range" id="smooth" min="1" max="10" step="1" value="1"></div>
+      <div class="row"><span>Чёткость оттиска <b id="vSharp">0.85</b></span><input type="range" id="sharp" min="0" max="1" step="0.02" value="0.85"></div>
+      <div class="row"><span>Высота рельефа <b id="vRelief">0.55</b></span><input type="range" id="relief" min="0.20" max="0.90" step="0.02" value="0.55"></div>
+      <div class="row"><span>Глубина чаши <b id="vDepth">0.09</b></span><input type="range" id="depth" min="0.02" max="0.25" step="0.01" value="0.09"></div>
+      <div class="row"><span>Размер логотипа <b id="vScale">0.92</b></span><input type="range" id="scale" min="0.65" max="1.65" step="0.02" value="0.92"></div>
+
+      <div class="sep"></div>
+      <div class="group-title">Материал сургуча</div>
+      <div class="row"><span>Матовость (сатин) <b id="vMatte">0.52</b></span><input type="range" id="matte" min="0" max="1" step="0.02" value="0.52"></div>
+      <div class="row"><span>Глянец / блики <b id="vGloss">0.55</b></span><input type="range" id="gloss" min="0" max="1" step="0.02" value="0.55"></div>
+      <div class="row"><span>SSS / полупрозрачность <b id="vSss">0.52</b></span><input type="range" id="sss" min="0" max="1" step="0.02" value="0.52"></div>
+      <div class="row"><span>Зерно воска <b id="vGrain">0.40</b></span><input type="range" id="grain" min="0" max="1" step="0.02" value="0.40"></div>
+      <div class="row"><span>Поры / пузырьки <b id="vPores">0.28</b></span><input type="range" id="pores" min="0" max="1" step="0.02" value="0.28"></div>
+      <div class="row"><span>Пятна / неоднородность <b id="vMottle">0.32</b></span><input type="range" id="mottle" min="0" max="1" step="0.02" value="0.32"></div>
+
+      <div class="sep"></div>
+      <div class="group-title">Свет и тень</div>
+      <div class="row"><span>Угол света <b id="vLightA">-125</b>°</span><input type="range" id="lightA" min="-180" max="180" step="1" value="-125"></div>
+      <div class="row"><span>Тень: сдвиг X <b id="vShX">16</b></span><input type="range" id="shX" min="0" max="70" step="1" value="16"></div>
+      <div class="row"><span>Тень: сдвиг Y <b id="vShY">28</b></span><input type="range" id="shY" min="0" max="80" step="1" value="28"></div>
+      <div class="row"><span>Тень: размытие <b id="vShBlur">26</b></span><input type="range" id="shBlur" min="4" max="70" step="1" value="26"></div>
+      <div class="row"><span>Тень: плотность <b id="vShOp">0.44</b></span><input type="range" id="shOp" min="0" max="1" step="0.02" value="0.44"></div>
+      <div class="row"><span>Контактная тень <b id="vContact">0.58</b></span><input type="range" id="contact" min="0" max="1" step="0.02" value="0.58"></div>
+
+      <div class="sep"></div>
+      <div class="group-title">Фон</div>
+      <label class="checkbox"><input type="checkbox" id="paperBg" checked> Фон бумаги (как в мокапе)</label>
+      <div class="inline"><span>Цвет бумаги</span><input type="color" id="paperColor" value="#dcdcdc"></div>
+
+      <div class="hint">
+        F5 обновляет страницу — форма кляксы, капли и подтеки каждый раз генерируются случайно. Цвет воска — пипетка или один из 24 свотчей. Перламутр добавляет иридесцентный перелив по граням рельефа. Тень строится по альфа-маске печати.
+      </div>
     </div>
-  </div>
   </div>
 
   <footer class="page-footer">
@@ -452,847 +272,6 @@
   </footer>
 
 </div>
-
-<script>
-const SIZE=1020;
-const out=document.getElementById('out'), ctx=out.getContext('2d');
-const srcLogoCanvas=document.createElement('canvas'); srcLogoCanvas.width=SIZE; srcLogoCanvas.height=SIZE;
-const srcLogoCtx=srcLogoCanvas.getContext('2d');
-const inkCanvas=document.createElement('canvas'); inkCanvas.width=SIZE; inkCanvas.height=SIZE;
-const inkCtx=inkCanvas.getContext('2d');
-let uploadedImage=null, customFontLoaded=false;
-let layoutImage=null; // режим "свой макет"
-
-const FONT_STACKS = {
-  serif: '"PT Serif", Georgia, "Times New Roman", serif',
-  sans: '"PT Sans", Arial, Helvetica, sans-serif',
-  cursive: '"Caveat", "Comic Sans MS", cursive',
-  fantasy: '"Neucha", cursive',
-  custom: 'CustomStampFont, sans-serif'
-};
-let currentFontFamily = FONT_STACKS.serif;
-
-function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-function smoothstep(a,b,x){ if(a===b) return x<a?0:1; const t=clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); }
-function hash2(x,y){ let n=Math.sin(x*127.1+y*311.7)*43758.5453; return n-Math.floor(n); }
-function valueNoise(x,y){ const xi=Math.floor(x),yi=Math.floor(y); const xf=x-xi,yf=y-yi; const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf); const a=hash2(xi,yi),b=hash2(xi+1,yi),c=hash2(xi,yi+1),d=hash2(xi+1,yi+1); return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
-function fbm(x,y,oct){ let s=0,amp=0.5,freq=1; for(let i=0;i<oct;i++){ s+=amp*valueNoise(x*freq,y*freq); freq*=2; amp*=0.5; } return s; }
-function hexToRgb(hex){ hex=hex.replace('#',''); if(hex.length===3) hex=hex.split('').map(c=>c+c).join(''); const n=parseInt(hex,16); return {r:(n>>16)&255,g:(n>>8)&255,b:n&255}; }
-function saturate(rgb,f){ const avg=(rgb.r+rgb.g+rgb.b)/3; return {r:clamp(avg+(rgb.r-avg)*f,0,255),g:clamp(avg+(rgb.g-avg)*f,0,255),b:clamp(avg+(rgb.b-avg)*f,0,255)}; }
-
-const noiseLow=new Float32Array(SIZE*SIZE), noiseMid=new Float32Array(SIZE*SIZE), noiseFine=new Float32Array(SIZE*SIZE), noisePore=new Float32Array(SIZE*SIZE), paperNoise=new Float32Array(SIZE*SIZE);
-(function(){
-  for(let y=0;y<SIZE;y++) for(let x=0;x<SIZE;x++){
-    const i=y*SIZE+x;
-    noiseLow[i]=fbm(x*0.008,y*0.008,3);
-    noiseMid[i]=fbm(x*0.03,y*0.03,3);
-    noiseFine[i]=fbm(x*0.12,y*0.12,2)*0.6+hash2(x,y)*0.4;
-    noisePore[i]=fbm(x*0.25,y*0.25,2);
-    paperNoise[i]=hash2(x*0.31,y*0.71)*0.5+fbm(x*0.17,y*0.17,2)*0.5;
-  }
-})();
-
-function dilateFloat(src,W,H,radius){
-  if(radius<=0) return Float32Array.from(src);
-  const tmp=new Float32Array(W*H), dst=new Float32Array(W*H);
-  const r=Math.round(radius);
-  for(let y=0;y<H;y++){ const row=y*W; for(let x=0;x<W;x++){ let m=0; const x0=Math.max(0,x-r),x1=Math.min(W-1,x+r); for(let k=x0;k<=x1;k++){ const v=src[row+k]; if(v>m) m=v; } tmp[row+x]=m; } }
-  for(let x=0;x<W;x++){ for(let y=0;y<H;y++){ let m=0; const y0=Math.max(0,y-r),y1=Math.min(H-1,y+r); for(let k=y0;k<=y1;k++){ const v=tmp[k*W+x]; if(v>m) m=v; } dst[y*W+x]=m; } }
-  return dst;
-}
-function boxBlurFloat(src,W,H,radius){
-  if(radius<=0.5) return Float32Array.from(src);
-  const r=Math.max(1,Math.round(radius)), win=r*2+1;
-  let a=Float32Array.from(src), b=new Float32Array(W*H);
-  for(let pass=0;pass<3;pass++){
-    for(let y=0;y<H;y++){ const row=y*W; let sum=0; for(let x=-r;x<=r;x++) sum+=a[row+clamp(x,0,W-1)]; for(let x=0;x<W;x++){ b[row+x]=sum/win; sum+=a[row+clamp(x+r+1,0,W-1)]-a[row+clamp(x-r,0,W-1)]; } }
-    for(let x=0;x<W;x++){ let sum=0; for(let y=-r;y<=r;y++) sum+=b[clamp(y,0,H-1)*W+x]; for(let y=0;y<H;y++){ a[y*W+x]=sum/win; sum+=b[clamp(y+r+1,0,H-1)*W+x]-b[clamp(y-r,0,H-1)*W+x]; } }
-  }
-  return a;
-}
-
-function drawFleurDeLis(c,cx,cy,scale){
-  c.save(); c.translate(cx,cy); c.scale(scale,scale);
-  c.fillStyle='#000'; c.strokeStyle='#000'; c.lineJoin='round'; c.lineCap='round';
-  c.lineWidth=9;
-  c.beginPath();
-  c.moveTo(0,-112);
-  c.bezierCurveTo(-40,-112,-72,-108,-80,-98);
-  c.bezierCurveTo(-86,-54,-80,8,-56,48);
-  c.bezierCurveTo(-38,74,-14,88,0,96);
-  c.bezierCurveTo(14,88,38,74,56,48);
-  c.bezierCurveTo(80,8,86,-54,80,-98);
-  c.bezierCurveTo(72,-108,40,-112,0,-112);
-  c.closePath(); c.stroke();
-  c.save(); c.translate(0,10); c.scale(1.06,1.06);
-  c.beginPath(); c.moveTo(0,22); c.bezierCurveTo(-22,10,-27,-28,-17,-56); c.bezierCurveTo(-11,-76,-3,-90,0,-102); c.bezierCurveTo(3,-90,11,-76,17,-56); c.bezierCurveTo(27,-28,22,10,0,22); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(-8,20); c.bezierCurveTo(-30,12,-50,-6,-64,-34); c.bezierCurveTo(-71,-48,-73,-58,-68,-66); c.bezierCurveTo(-62,-57,-54,-47,-45,-38); c.bezierCurveTo(-33,-24,-21,-6,-8,8); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(8,20); c.bezierCurveTo(30,12,50,-6,64,-34); c.bezierCurveTo(71,-48,73,-58,68,-66); c.bezierCurveTo(62,-57,54,-47,45,-38); c.bezierCurveTo(33,-24,21,-6,8,8); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(-36,24); c.bezierCurveTo(-22,19,-9,18,0,18); c.bezierCurveTo(9,18,22,19,36,24); c.bezierCurveTo(22,29,9,30,0,30); c.bezierCurveTo(-9,30,-22,29,-36,24); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(-14,32); c.bezierCurveTo(-22,40,-25,50,-19,57); c.bezierCurveTo(-16,48,-12,40,-7,35); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(14,32); c.bezierCurveTo(22,40,25,50,19,57); c.bezierCurveTo(16,48,12,40,7,35); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(0,32); c.bezierCurveTo(-5,42,-4,54,0,62); c.bezierCurveTo(4,54,5,42,0,32); c.closePath(); c.fill();
-  c.restore(); c.restore();
-}
-
-function drawEllipseArcText(c, cx, cy, rx, ry, text, isBottom, fontSize, opts){
-  opts = opts || {};
-  const chars = [...text]; const N = chars.length; if(N===0) return;
-  const maxArc = opts.maxArc !== undefined ? opts.maxArc : 1.0;
-  const tracking = opts.tracking !== undefined ? opts.tracking : 0.14;
-  const stretch = opts.stretch !== undefined ? opts.stretch : 1.0;
-  const fillColor = opts.fillColor || '#000';
-  const radialShift = opts.radialShift || 0;
-
-  let fs = fontSize;
-  c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=fillColor;
-
-  const measure = (f) => {
-    c.font = `bold ${f}px ${currentFontFamily}`;
-    const widths = [];
-    let total = 0;
-    for(let i=0;i<N;i++){
-      const w = c.measureText(chars[i]).width * stretch;
-      widths.push(w);
-      total += w;
-    }
-    const sp = f * tracking;
-    total += sp * Math.max(0, N-1);
-    return { widths, total, spacing: sp };
-  };
-
-  const centerAngle = isBottom ? Math.PI/2 : -Math.PI/2;
-  const thetaStart = centerAngle - Math.PI/2;
-  const thetaEnd = centerAngle + Math.PI/2;
-  const SAMPLE_N = 1024;
-  const arcTable = new Float32Array(SAMPLE_N+1);
-  let prevX = cx + rx*Math.cos(thetaStart), prevY = cy + ry*Math.sin(thetaStart);
-  arcTable[0]=0; let s=0;
-  for(let i=1;i<=SAMPLE_N;i++){
-    const t = thetaStart + (thetaEnd-thetaStart)*(i/SAMPLE_N);
-    const x = cx + rx*Math.cos(t);
-    const y = cy + ry*Math.sin(t);
-    s += Math.hypot(x-prevX, y-prevY);
-    arcTable[i]=s; prevX=x; prevY=y;
-  }
-  const totalHalfArc = arcTable[SAMPLE_N];
-  const maxArcLen = totalHalfArc * maxArc;
-
-  let m = measure(fs);
-  if(m.total > maxArcLen){
-    const sc = maxArcLen / m.total;
-    fs = fontSize * sc;
-    m = measure(fs);
-  }
-
-  const totalArcLen = m.total;
-  const midIdx = SAMPLE_N / 2;
-  const midArc = arcTable[midIdx];
-  const halfTextArc = totalArcLen / 2;
-
-  function thetaAtArc(targetArc){
-    let lo=0, hi=SAMPLE_N;
-    while(lo<hi-1){ const md=(lo+hi)>>1; if(arcTable[md]<targetArc) lo=md; else hi=md; }
-    const sLo=arcTable[lo], sHi=arcTable[hi];
-    const fr = sHi>sLo ? (targetArc-sLo)/(sHi-sLo) : 0;
-    const idx = lo + fr;
-    return thetaStart + (thetaEnd-thetaStart)*(idx/SAMPLE_N);
-  }
-
-  let cumPos = 0;
-  for(let i=0;i<N;i++){
-    const w = m.widths[i];
-    const charCenterPos = cumPos + w/2;
-    cumPos += w + m.spacing;
-    let targetArc;
-    if(isBottom) targetArc = midArc + halfTextArc - charCenterPos;
-    else targetArc = midArc - halfTextArc + charCenterPos;
-
-    const theta = thetaAtArc(targetArc);
-    const rxEff = rx + radialShift;
-    const ryEff = ry + radialShift * (ry / Math.max(1, rx));
-    const px = cx + rxEff*Math.cos(theta);
-    const py = cy + ryEff*Math.sin(theta);
-
-    const tanX = -rxEff*Math.sin(theta);
-    const tanY = ryEff*Math.cos(theta);
-    const tanAngle = Math.atan2(tanY, tanX);
-    const rotation = isBottom ? tanAngle + Math.PI : tanAngle;
-
-    c.save();
-    c.translate(px, py);
-    c.rotate(rotation);
-    if(Math.abs(stretch - 1.0) > 0.001){
-      c.scale(stretch, 1);
-    }
-    c.font = `bold ${fs}px ${currentFontFamily}`;
-    c.fillText(chars[i], 0, 0);
-    c.restore();
-  }
-}
-
-function drawEllipseFullText(c, cx, cy, rx, ry, text, fontSize, opts){
-  opts = opts || {};
-  const chars = [...text]; const N = chars.length; if(N===0) return;
-  const fillFraction = opts.fillFraction !== undefined ? opts.fillFraction : 1.0;
-  const tracking = opts.tracking !== undefined ? opts.tracking : 0.14;
-  const stretch = opts.stretch !== undefined ? opts.stretch : 1.0;
-  const fillColor = opts.fillColor || '#fff';
-  const startAngle = opts.startAngle !== undefined ? opts.startAngle : Math.PI/2;
-  const orient = opts.orient || 'radial';
-
-  let fs = fontSize;
-  c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=fillColor;
-
-  const measure = (f) => {
-    c.font = `bold ${f}px ${currentFontFamily}`;
-    const widths = [];
-    let total = 0;
-    for(let i=0;i<N;i++){
-      const w = c.measureText(chars[i]).width * stretch;
-      widths.push(w);
-      total += w;
-    }
-    const sp = f * tracking;
-    total += sp * Math.max(0, N-1);
-    return { widths, total, spacing: sp };
-  };
-
-  const SAMPLE_N = 2048;
-  const arcTable = new Float32Array(SAMPLE_N+1);
-  let prevX = cx + rx*Math.cos(0), prevY = cy + ry*Math.sin(0);
-  arcTable[0] = 0; let s = 0;
-  for(let i=1;i<=SAMPLE_N;i++){
-    const t = (i/SAMPLE_N) * Math.PI * 2;
-    const x = cx + rx*Math.cos(t);
-    const y = cy + ry*Math.sin(t);
-    s += Math.hypot(x-prevX, y-prevY);
-    arcTable[i] = s; prevX=x; prevY=y;
-  }
-  const fullPerimeter = arcTable[SAMPLE_N];
-
-  let m = measure(fs);
-  const targetLen = fullPerimeter * fillFraction;
-  if(m.total > targetLen){
-    const sc = targetLen / m.total;
-    fs = fontSize * sc;
-    m = measure(fs);
-  }
-
-  function thetaAtArc(targetArc){
-    let lo=0, hi=SAMPLE_N;
-    while(lo<hi-1){ const md=(lo+hi)>>1; if(arcTable[md]<targetArc) lo=md; else hi=md; }
-    const sLo=arcTable[lo], sHi=arcTable[hi];
-    const fr = sHi>sLo ? (targetArc-sLo)/(sHi-sLo) : 0;
-    const idx = lo + fr;
-    return (idx / SAMPLE_N) * Math.PI * 2;
-  }
-
-  const charPositions = [];
-  let cum = 0;
-  for(let i=0;i<N;i++){
-    const w = m.widths[i];
-    charPositions.push(cum + w/2);
-    cum += w + m.spacing;
-  }
-  const arcForText = fillFraction * fullPerimeter;
-  const scaleSpacing = m.total > 0 ? (arcForText / m.total) : 1;
-  const clampedScale = Math.min(scaleSpacing, 2.5);
-
-  for(let i=0;i<N;i++){
-    const charPos = charPositions[i] * clampedScale;
-    const theta = thetaAtArc(charPos) + startAngle;
-    const px = cx + rx*Math.cos(theta);
-    const py = cy + ry*Math.sin(theta);
-
-    let rotation;
-    if(orient === 'tangent'){
-      const tanX = -rx*Math.sin(theta);
-      const tanY = ry*Math.cos(theta);
-      rotation = Math.atan2(tanY, tanX) + Math.PI/2;
-    } else {
-      rotation = theta + Math.PI/2;
-    }
-
-    c.save();
-    c.translate(px, py);
-    c.rotate(rotation);
-    if(Math.abs(stretch - 1.0) > 0.001) c.scale(stretch, 1);
-    c.font = `bold ${fs}px ${currentFontFamily}`;
-    c.fillText(chars[i], 0, 0);
-    c.restore();
-  }
-}
-
-function getScaleFactor(){
-  return parseFloat(document.getElementById('scale').value) / 0.58;
-}
-
-function getLayout(){
-  const shape = document.getElementById('shapeType').value;
-  const ratio = shape === 'oval' ? parseFloat(document.getElementById('ovalRatio').value) : 1.0;
-  const numRings = parseInt(document.getElementById('numRings').value);
-  const T1 = parseInt(document.getElementById('ringT1').value);
-  const T2 = parseInt(document.getElementById('ringT2').value);
-  const T3 = parseInt(document.getElementById('ringT3').value);
-  const cx = SIZE/2, cy = SIZE/2;
-  const K = getScaleFactor();
-
-  let rings, textR1, textR2, innerR, outerR, gap1;
-  if(numRings === 1){
-    rings = [{ r: 296*K, t: T1*K }];
-    textR1 = 264*K;
-    textR2 = null;
-    innerR = (264 - 30)*K;
-    outerR = 296*K + T1*K/2;
-    gap1 = 40*K;
-  } else if(numRings === 2){
-    rings = [{ r: 296*K, t: T1*K }, { r: 220*K, t: T2*K }];
-    textR1 = (296+220)/2*K;
-    textR2 = null;
-    innerR = (220 - 12)*K;
-    outerR = 296*K + T1*K/2;
-    gap1 = (296*K - 220*K) - T1*K/2 - T2*K/2;
-  } else {
-    rings = [{ r: 296*K, t: T1*K }, { r: 252*K, t: T2*K }, { r: 208*K, t: T3*K }];
-    textR1 = (296+252)/2*K;
-    textR2 = (252+208)/2*K;
-    innerR = (208 - 12)*K;
-    outerR = 296*K + T1*K/2;
-    gap1 = (296*K - 252*K) - T1*K/2 - T2*K/2;
-  }
-  return { cx, cy, ratio, rings, textR1, textR2, innerR, innerRy: innerR*ratio, outerR, K, numRings, T1, T2, T3, gap1 };
-}
-
-function getReverseInfo(layout){
-  const show = document.getElementById('showReverseText').checked;
-  if(!show) return null;
-  const place = document.getElementById('revPlace').value;
-  const width = parseFloat(document.getElementById('revWidth').value);
-  const shift = parseFloat(document.getElementById('revShift').value);
-  const K = layout.K;
-
-  let bandCenterR, bandWidth;
-  if(place === 'outside'){
-    bandWidth = 296 * K * width;
-    bandCenterR = layout.outerR + bandWidth/2 + shift * K * 20;
-  } else {
-    const freeR = layout.innerR;
-    bandWidth = freeR * width;
-    bandCenterR = freeR - bandWidth/2 + shift * K * 20;
-  }
-  const bandOuter = bandCenterR + bandWidth/2;
-  const bandInner = bandCenterR - bandWidth/2;
-  return { bandCenterR, bandWidth, bandOuter, bandInner, place };
-}
-
-function drawFrame(c){
-  const S = SIZE, cx = S/2, cy = S/2;
-  c.fillStyle='#ffffff'; c.fillRect(0,0,S,S);
-  c.lineCap='round'; c.lineJoin='round';
-
-  const layout = getLayout();
-  const K = layout.K;
-  const showCircles = document.getElementById('showCircles').checked;
-  const showText = document.getElementById('showText').checked;
-  const showReverseText = document.getElementById('showReverseText').checked;
-  const showGuides = document.getElementById('showGuides').checked;
-  const textSizeMul = parseFloat(document.getElementById('textSize').value);
-  const tracking = parseFloat(document.getElementById('tracking').value);
-  const stretch = parseFloat(document.getElementById('stretch').value);
-  const radShiftTop = parseFloat(document.getElementById('radShiftTop').value);
-  const radShiftBot = parseFloat(document.getElementById('radShiftBot').value);
-  const dotGapFrac = parseFloat(document.getElementById('dotGap').value);
-  const ratio = layout.ratio;
-  const isOval = ratio < 0.999;
-
-  if(showGuides){
-    c.save();
-    c.strokeStyle = 'rgba(120,150,255,0.55)';
-    c.setLineDash([6*K, 6*K]);
-    c.lineWidth = 1.5*K;
-    const rOuterEdge = layout.rings[0].r - layout.rings[0].t/2;
-    const rInnerEdge = layout.numRings >= 2 ? layout.rings[1].r + layout.rings[1].t/2 : (layout.textR1 - 30*K);
-    [rOuterEdge, rInnerEdge].forEach(rr => {
-      c.beginPath();
-      if(isOval) c.ellipse(cx, cy, rr, rr*ratio, 0, 0, Math.PI*2);
-      else c.arc(cx, cy, rr, 0, Math.PI*2);
-      c.stroke();
-    });
-    c.restore();
-  }
-
-  if(showCircles){
-    c.strokeStyle='#000';
-    layout.rings.forEach(ring => {
-      if(ring.t <= 0) return;
-      c.lineWidth = ring.t;
-      c.beginPath();
-      if(isOval) c.ellipse(cx, cy, ring.r, ring.r*ratio, 0, 0, Math.PI*2);
-      else c.arc(cx, cy, ring.r, 0, Math.PI*2);
-      c.stroke();
-    });
-  }
-
-  if(showText){
-    const textTop1 = document.getElementById('textTop1').value.trim();
-    const textBottom1 = document.getElementById('textBottom1').value.trim();
-    const textTop2 = document.getElementById('textTop2').value.trim();
-    const textBottom2 = document.getElementById('textBottom2').value.trim();
-
-    const maxArc = Math.max(0.3, 1 - 2*dotGapFrac);
-
-    const gap = layout.gap1;
-    const fontMaxByGap = Math.max(8, gap * 0.85);
-    const font1Raw = 36 * K * textSizeMul;
-    const font2Raw = 36 * K * textSizeMul * 0.85;
-    const bothLines = (textTop1 || textBottom1) && (textTop2 || textBottom2);
-    let fontCommon = font1Raw;
-    if(bothLines) fontCommon = Math.min(font1Raw, font2Raw);
-    const font1 = Math.min(fontCommon, fontMaxByGap);
-    const font2 = Math.min(fontCommon * 0.85, fontMaxByGap);
-
-    const shiftTopPx = radShiftTop * 20 * K;
-    const shiftBotPx = radShiftBot * 20 * K;
-
-    if(textTop1){
-      const tx = layout.textR1 + shiftTopPx;
-      drawEllipseArcText(c, cx, cy, tx, tx*ratio, textTop1, false, font1, {tracking, stretch, maxArc, fillColor: '#000'});
-    }
-    if(textBottom1){
-      const bx = layout.textR1 + shiftBotPx;
-      drawEllipseArcText(c, cx, cy, bx, bx*ratio, textBottom1, true, font1, {tracking, stretch, maxArc, fillColor: '#000'});
-    }
-    if(layout.textR2){
-      if(textTop2){
-        const tx = layout.textR2 + shiftTopPx;
-        drawEllipseArcText(c, cx, cy, tx, tx*ratio, textTop2, false, font2, {tracking, stretch, maxArc, fillColor: '#000'});
-      }
-      if(textBottom2){
-        const bx = layout.textR2 + shiftBotPx;
-        drawEllipseArcText(c, cx, cy, bx, bx*ratio, textBottom2, true, font2, {tracking, stretch, maxArc, fillColor: '#000'});
-      }
-    }
-
-    const avgShiftPx = (shiftTopPx + shiftBotPx) / 2;
-
-    if(textTop1 || textBottom1){
-      c.fillStyle = '#000';
-      const dotRx = layout.textR1 + avgShiftPx;
-      c.beginPath(); c.arc(cx - dotRx, cy, 5*K, 0, Math.PI*2); c.fill();
-      c.beginPath(); c.arc(cx + dotRx, cy, 5*K, 0, Math.PI*2); c.fill();
-    }
-
-    if(layout.textR2 && (textTop2 || textBottom2)){
-      c.fillStyle = '#000';
-      const dotRx = layout.textR2 + avgShiftPx;
-      c.beginPath(); c.arc(cx - dotRx, cy, 5*K, 0, Math.PI*2); c.fill();
-      c.beginPath(); c.arc(cx + dotRx, cy, 5*K, 0, Math.PI*2); c.fill();
-    }
-  }
-
-  if(showReverseText){
-    const revText = document.getElementById('reverseText').value;
-    if(revText){
-      const info = getReverseInfo(layout);
-      const bandOuter = info.bandOuter;
-      const bandInner = info.bandInner;
-      const bandCenterR = info.bandCenterR;
-      const bandWidth = info.bandWidth;
-      const revSizeMul = parseFloat(document.getElementById('revSize').value);
-      const revFill = parseFloat(document.getElementById('revFill').value);
-      const revOrient = document.getElementById('revOrient').value;
-
-      c.fillStyle = '#000';
-      c.beginPath();
-      if(isOval){
-        c.ellipse(cx, cy, bandOuter, bandOuter*ratio, 0, 0, Math.PI*2);
-        c.ellipse(cx, cy, bandInner, bandInner*ratio, 0, 0, Math.PI*2, true);
-      } else {
-        c.arc(cx, cy, bandOuter, 0, Math.PI*2);
-        c.arc(cx, cy, bandInner, 0, Math.PI*2, true);
-      }
-      c.closePath();
-      c.fill();
-
-      const fontRev = Math.min(bandWidth * 0.70, 46 * K * revSizeMul);
-      drawEllipseFullText(c, cx, cy, bandCenterR, bandCenterR*ratio, revText, fontRev, {
-        fillFraction: revFill, tracking, stretch: 1.0, fillColor: '#fff',
-        orient: revOrient, startAngle: Math.PI/2
-      });
-    }
-  }
-}
-
-function getLogoInnerR(layout){
-  const info = getReverseInfo(layout);
-  if(info && info.place === 'inside') return info.bandInner;
-  return layout.innerR;
-}
-
-function drawLogo(c){
-  const layout = getLayout();
-  const cx = SIZE/2, cy = SIZE/2;
-  const logoScale = parseFloat(document.getElementById('logoScale').value);
-  const invert = document.getElementById('invert').checked;
-  const innerR = getLogoInnerR(layout);
-  const innerRx = innerR;
-  const innerRy = innerR * layout.ratio;
-
-  if(uploadedImage){
-    const maxDim = 850;
-    const sc0 = Math.min(maxDim/uploadedImage.width, maxDim/uploadedImage.height);
-    const natW = uploadedImage.width * sc0;
-    const natH = uploadedImage.height * sc0;
-    const fitScale = 1/Math.sqrt(Math.pow(natW/(2*innerRx),2)+Math.pow(natH/(2*innerRy),2));
-    const actual = fitScale * logoScale;
-    const dw = natW * actual, dh = natH * actual;
-    c.save();
-    c.globalCompositeOperation = 'multiply';
-    c.drawImage(uploadedImage, cx - dw/2, cy - dh/2, dw, dh);
-    c.restore();
-  } else {
-    const W0 = 160, H0 = 200;
-    const fitScale = 1/Math.sqrt(Math.pow(W0/(2*innerRx),2)+Math.pow(H0/(2*innerRy),2));
-    const actual = fitScale * logoScale;
-    drawFleurDeLis(c, cx, cy + 4, actual);
-  }
-}
-
-function buildInkMask(sourceCanvas, invertFlag){
-  const w=SIZE, h=SIZE;
-  const sCtx = sourceCanvas.getContext('2d');
-  const imgData = sCtx.getImageData(0,0,w,h).data;
-  const mask = new Float32Array(w*h);
-  for(let i=0;i<w*h;i++){
-    const idx=i*4;
-    const r=imgData[idx],g=imgData[idx+1],b=imgData[idx+2],a=imgData[idx+3]/255;
-    const luma = 0.299*r+0.587*g+0.114*b;
-    let dark = (1-luma/255)*a;
-    if(invertFlag) dark = (luma/255)*a;
-    mask[i] = smoothstep(0.16,0.60,dark);
-  }
-  const thick = parseInt(document.getElementById('thick').value,10);
-  const smooth = parseInt(document.getElementById('smooth').value,10);
-  const sharp = parseFloat(document.getElementById('sharp').value);
-  let dilated = dilateFloat(mask, w, h, thick);
-  const blurR = Math.max(0.6, smooth*(1.25-sharp*0.95));
-  let blurred = boxBlurFloat(dilated, w, h, blurR);
-  let maxVal=0.0001;
-  for(let i=0;i<blurred.length;i++) if(blurred[i]>maxVal) maxVal=blurred[i];
-  for(let i=0;i<blurred.length;i++) blurred[i]/=maxVal;
-  const plateau = 0.18 + sharp*0.22;
-  for(let i=0;i<blurred.length;i++) blurred[i] = smoothstep(plateau*0.4, 1-plateau*0.35, blurred[i]);
-  return blurred;
-}
-
-function renderStamp(inkMask){
-  const W=SIZE, H=SIZE;
-  const wetness=parseFloat(document.getElementById('wetness').value);
-  const density=parseFloat(document.getElementById('density').value);
-  const bleed=parseFloat(document.getElementById('bleed').value);
-  const uneven=parseFloat(document.getElementById('uneven').value);
-  const rubber=parseFloat(document.getElementById('rubber').value);
-  const pores=parseFloat(document.getElementById('pores').value);
-  const paperGrain=parseFloat(document.getElementById('paperGrain').value);
-  const paperAbsorb=parseFloat(document.getElementById('paperAbsorb').value);
-  const pressureAmt=parseFloat(document.getElementById('pressure').value);
-  const inkHex=document.getElementById('inkColor').value;
-  const bgMode=document.getElementById('bgMode').value;
-  const paperHex=document.getElementById('paperColor').value;
-  const inkType=document.getElementById('inkType').value;
-
-  let densMul=1.0,bleedMul=1.0,unevMul=1.0,poresMul=1.0,haloMul=1.0,saturMul=1.0,glossAdd=0.0,wetMul=1.0;
-  if(inkType==='oil'){ densMul=1.18; bleedMul=0.45; unevMul=0.45; poresMul=0.35; haloMul=0.55; saturMul=1.18; glossAdd=0.10; wetMul=0.9; }
-  else if(inkType==='alcohol'){ densMul=0.96; bleedMul=0.30; unevMul=0.70; poresMul=0.50; haloMul=0.30; saturMul=1.0; glossAdd=0.03; wetMul=0.6; }
-
-  const inkBase = saturate(hexToRgb(inkHex), saturMul);
-  const inkR=inkBase.r, inkG=inkBase.g, inkB=inkBase.b;
-  const paper = hexToRgb(paperHex);
-
-  const img = inkCtx.createImageData(W,H);
-  const data = img.data;
-
-  const blurRadius = Math.max(0.5, bleed*bleedMul*5.5);
-  const maskBlurred = boxBlurFloat(inkMask, W, H, blurRadius);
-  const maskHalo = boxBlurFloat(inkMask, W, H, 2 + bleed*bleedMul*8 + paperAbsorb*haloMul*6);
-  const effWetness = wetness * wetMul;
-
-  for(let y=0;y<H;y++){
-    for(let x=0;x<W;x++){
-      const idx=y*W+x;
-      const mVal=inkMask[idx];
-      const blurVal=maskBlurred[idx];
-      const halo=maskHalo[idx];
-      let cover = clamp(0.35*mVal + 0.85*blurVal, 0, 1);
-      const mid=noiseMid[idx], low=noiseLow[idx];
-      const unevFactor = 1 - uneven*unevMul*(0.55*(1-mid)+0.35*(1-low));
-      cover *= unevFactor;
-      const fine=noiseFine[idx];
-      if(rubber>0.001){
-        const rub = 1 - rubber*0.35*(0.5+0.5*Math.sin(x*0.45+y*0.38+fine*6));
-        cover *= clamp(rub, 0.55, 1.0);
-      }
-      if(pores>0.001){
-        const p=noisePore[idx];
-        const th = 0.78 - pores*poresMul*0.30;
-        if(p>th){ const pit=(p-th)/(1-th); cover *= (1 - pit*pores*poresMul*0.85); }
-      }
-      cover *= density * densMul;
-      cover = clamp(cover * (0.85 + effWetness*0.25), 0, 1);
-      if(paperGrain>0.001){ const pg=paperNoise[idx]; cover *= 1 - paperGrain*0.18*(0.5-pg); }
-
-      let r,g,bl,a;
-      if(bgMode==='paper'||bgMode==='white'){
-        const pr = bgMode==='white' ? 255 : paper.r;
-        const pgc = bgMode==='white' ? 255 : paper.g;
-        const pb = bgMode==='white' ? 255 : paper.b;
-        const haloAmt = clamp(halo*paperAbsorb*haloMul*0.35*(1-cover), 0, 0.4);
-        r = inkR*cover + pr*(1-cover);
-        g = inkG*cover + pgc*(1-cover);
-        bl = inkB*cover + pb*(1-cover);
-        r = r*(1-haloAmt) + inkR*haloAmt;
-        g = g*(1-haloAmt) + inkG*haloAmt;
-        bl = bl*(1-haloAmt) + inkB*haloAmt;
-        if(paperGrain>0.001){
-          const pg2=paperNoise[idx];
-          const gv = 1 - paperGrain*0.05*(0.5-pg2);
-          r*=gv; g*=gv; bl*=gv;
-        }
-        if(pressureAmt>0.001){
-          const press = halo*(1-cover)*pressureAmt*0.22;
-          r*=(1-press); g*=(1-press); bl*=(1-press);
-        }
-        if(glossAdd>0.001 && cover>0.5){
-          const gl = (cover-0.5)*2*glossAdd*255*(0.5+0.5*fine);
-          r=clamp(r+gl,0,255); g=clamp(g+gl,0,255); bl=clamp(bl+gl,0,255);
-        }
-        a=255;
-      } else {
-        r=inkR; g=inkG; bl=inkB;
-        a=Math.round(clamp(cover,0,1)*255);
-      }
-      data[idx*4]=clamp(r,0,255);
-      data[idx*4+1]=clamp(g,0,255);
-      data[idx*4+2]=clamp(bl,0,255);
-      data[idx*4+3]=a;
-    }
-  }
-
-  inkCtx.clearRect(0,0,W,H);
-  inkCtx.putImageData(img,0,0);
-
-  ctx.clearRect(0,0,W,H);
-  if(bgMode==='transparent'){
-    ctx.drawImage(inkCanvas,0,0);
-  } else if(bgMode==='white'){
-    ctx.fillStyle='#ffffff';
-    ctx.fillRect(0,0,W,H);
-    ctx.drawImage(inkCanvas,0,0);
-  } else {
-    ctx.fillStyle=paperHex;
-    ctx.fillRect(0,0,W,H);
-    if(paperGrain>0.001){
-      const pCan=document.createElement('canvas');
-      pCan.width=128; pCan.height=128;
-      const pCtx=pCan.getContext('2d');
-      const pImg=pCtx.createImageData(128,128);
-      for(let i=0;i<128*128;i++){
-        const v=128+Math.floor((hash2(i*0.7,i*1.3)-0.5)*60*paperGrain);
-        pImg.data[i*4]=v; pImg.data[i*4+1]=v; pImg.data[i*4+2]=v; pImg.data[i*4+3]=16;
-      }
-      pCtx.putImageData(pImg,0,0);
-      ctx.save(); ctx.globalAlpha=0.35;
-      ctx.fillStyle=ctx.createPattern(pCan,'repeat');
-      ctx.fillRect(0,0,W,H); ctx.restore();
-    }
-    const grad=ctx.createRadialGradient(W*0.45,H*0.42,W*0.15,W*0.5,H*0.5,W*0.72);
-    grad.addColorStop(0,'rgba(255,255,255,0.10)');
-    grad.addColorStop(0.65,'rgba(0,0,0,0.0)');
-    grad.addColorStop(1,'rgba(0,0,0,0.10)');
-    ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
-    ctx.drawImage(inkCanvas,0,0);
-  }
-}
-
-function rebuildAll(){
-  const invert = document.getElementById('invert').checked;
-
-  if(layoutImage){
-    // Режим "свой макет": изображение на всё поле
-    srcLogoCtx.fillStyle='#ffffff';
-    srcLogoCtx.fillRect(0,0,SIZE,SIZE);
-    const sc = Math.min(SIZE/layoutImage.width, SIZE/layoutImage.height);
-    const dw = layoutImage.width*sc;
-    const dh = layoutImage.height*sc;
-    srcLogoCtx.drawImage(layoutImage, (SIZE-dw)/2, (SIZE-dh)/2, dw, dh);
-  } else {
-    drawFrame(srcLogoCtx);
-    drawLogo(srcLogoCtx);
-  }
-  const mask = buildInkMask(srcLogoCanvas, invert);
-  renderStamp(mask);
-}
-
-function updateVisibility(){
-  const shape = document.getElementById('shapeType').value;
-  document.getElementById('ovalWrap').style.display = shape === 'oval' ? 'flex' : 'none';
-  const n = parseInt(document.getElementById('numRings').value);
-  document.getElementById('ringT2Wrap').style.display = n >= 2 ? 'flex' : 'none';
-  document.getElementById('ringT3Wrap').style.display = n >= 3 ? 'flex' : 'none';
-  document.getElementById('text2Wrap').style.display = n >= 3 ? 'block' : 'none';
-}
-
-document.getElementById('fontFamily').addEventListener('change', e => {
-  const v = e.target.value;
-  if(v === 'custom' && !customFontLoaded){
-    document.getElementById('fontInfo').textContent = 'Сначала загрузите .ttf/.otf файл шрифта';
-    currentFontFamily = FONT_STACKS.serif;
-  } else {
-    currentFontFamily = FONT_STACKS[v];
-  }
-  rebuildAll();
-});
-
-document.getElementById('fontFile').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  try {
-    const buffer = await file.arrayBuffer();
-    const fontFace = new FontFace('CustomStampFont', buffer);
-    await fontFace.load();
-    document.fonts.add(fontFace);
-    customFontLoaded = true;
-    currentFontFamily = FONT_STACKS.custom;
-    document.getElementById('fontFamily').value = 'custom';
-    document.getElementById('fontInfo').textContent = `Загружен свой шрифт: ${file.name}`;
-    rebuildAll();
-  } catch (err) {
-    document.getElementById('fontInfo').textContent = 'Ошибка загрузки шрифта: ' + err.message;
-  }
-});
-
-const PALETTE = [
-  ['#3d2b8f','Фиолетовые'],['#1e2a78','Тёмно-синие'],['#2b45a0','Синие'],
-  ['#1b1b1f','Чёрные'],['#b3151c','Красные'],['#6f1220','Бордовые'],
-  ['#1f5c35','Зелёные'],['#0f7a5a','Изумрудные'],['#2a7a8a','Бирюзовые'],
-  ['#5a2a7a','Пурпурные'],['#a01840','Малиновые'],['#d870a0','Розовые'],
-  ['#d97a20','Оранжевые'],['#b8860b','Золотые'],['#8a5a2a','Бронзовые'],
-  ['#5a2a1a','Коричневые'],['#4a3520','Умбра'],['#2a3f8f','Кобальт'],
-  ['#101a48','Индиго'],['#6a8a4a','Оливковые'],['#8a3a5a','Винные'],
-  ['#3a7c8a','Сине-зелёные'],['#a05828','Терракотовые'],['#f0f0f0','Белые']
-];
-(function(){
-  const cont=document.getElementById('swatches'); if(!cont) return;
-  PALETTE.forEach(([hex,name])=>{
-    const btn=document.createElement('button');
-    btn.className='swatch'; btn.style.background=hex; btn.title=name; btn.dataset.color=hex;
-    btn.addEventListener('click',()=>{ document.getElementById('inkColor').value=hex; rebuildAll(); });
-    cont.appendChild(btn);
-  });
-})();
-
-document.getElementById('dl').addEventListener('click',()=>{
-  out.toBlob(blob=>{
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download = layoutImage ? 'wet_seal_layout_1020x1020.png' : 'wet_seal_1020x1020.png';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),2500);
-  },'image/png');
-});
-document.getElementById('file').addEventListener('change',e=>{
-  const file=e.target.files[0]; if(!file) return;
-  const img=new Image();
-  img.onload=()=>{ uploadedImage=img; rebuildAll(); };
-  img.src=URL.createObjectURL(file);
-});
-document.getElementById('resetLogo').addEventListener('click',()=>{
-  uploadedImage=null; document.getElementById('file').value=''; rebuildAll();
-});
-
-// === Загрузка/сброс своего макета ===
-document.getElementById('layoutFile').addEventListener('change', e=>{
-  const file = e.target.files[0]; if(!file) return;
-  const img = new Image();
-  img.onload = () => {
-    layoutImage = img;
-    document.body.classList.add('layout-mode');
-    document.getElementById('resetLayout').style.display = 'block';
-    document.getElementById('layoutInfo').textContent = 'Активен макет: ' + file.name;
-    rebuildAll();
-  };
-  img.src = URL.createObjectURL(file);
-});
-document.getElementById('resetLayout').addEventListener('click', ()=>{
-  layoutImage = null;
-  document.getElementById('layoutFile').value = '';
-  document.body.classList.remove('layout-mode');
-  document.getElementById('resetLayout').style.display = 'none';
-  document.getElementById('layoutInfo').textContent = 'Активен генератор';
-  rebuildAll();
-});
-
-['invert','showText','showCircles','showReverseText','showGuides'].forEach(id=>{
-  document.getElementById(id).addEventListener('change', rebuildAll);
-});
-['textTop1','textBottom1','textTop2','textBottom2','reverseText'].forEach(id=>{
-  document.getElementById(id).addEventListener('input', scheduleRebuild);
-});
-document.getElementById('inkColor').addEventListener('input', rebuildAll);
-document.getElementById('bgMode').addEventListener('change', rebuildAll);
-document.getElementById('paperColor').addEventListener('input', rebuildAll);
-document.getElementById('shapeType').addEventListener('change', ()=>{ updateVisibility(); rebuildAll(); });
-document.getElementById('inkType').addEventListener('change', rebuildAll);
-document.getElementById('numRings').addEventListener('change', ()=>{ updateVisibility(); rebuildAll(); });
-document.getElementById('revPlace').addEventListener('change', rebuildAll);
-document.getElementById('revOrient').addEventListener('change', rebuildAll);
-
-let rafId=null;
-const sliderIds=[
-  'textSize','ovalRatio','logoScale',
-  'tracking','stretch','radShiftTop','radShiftBot','dotGap',
-  'revWidth','revShift','revSize','revFill',
-  'ringT1','ringT2','ringT3',
-  'wetness','density','bleed','uneven','rubber','pores',
-  'paperGrain','paperAbsorb',
-  'pressure','thick','smooth','sharp','scale'
-];
-const labelMap={
-  textSize:'vTextSize', ovalRatio:'vOvalRatio', logoScale:'vLogoScale',
-  tracking:'vTracking', stretch:'vStretch',
-  radShiftTop:'vRadShiftTop', radShiftBot:'vRadShiftBot', dotGap:'vDotGap',
-  revWidth:'vRevWidth', revShift:'vRevShift', revSize:'vRevSize', revFill:'vRevFill',
-  ringT1:'vRingT1', ringT2:'vRingT2', ringT3:'vRingT3',
-  wetness:'vWetness', density:'vDensity', bleed:'vBleed', uneven:'vUneven',
-  rubber:'vRubber', pores:'vPores',
-  paperGrain:'vPaperGrain', paperAbsorb:'vPaperAbsorb',
-  pressure:'vPressure', thick:'vThick', smooth:'vSmooth', sharp:'vSharp', scale:'vScale'
-};
-function updateLabels(){
-  sliderIds.forEach(id=>{
-    const el=document.getElementById(id); const lbl=document.getElementById(labelMap[id]);
-    if(!el||!lbl) return;
-    const v=parseFloat(el.value);
-    if(['ringT1','ringT2','ringT3','thick','smooth'].includes(id)) lbl.textContent=Math.round(v);
-    else if(id === 'dotGap') lbl.textContent=(v*100).toFixed(1)+'%';
-    else lbl.textContent=v.toFixed(2);
-  });
-}
-function scheduleRebuild(){
-  if(rafId) cancelAnimationFrame(rafId);
-  rafId=requestAnimationFrame(()=>{ updateLabels(); rebuildAll(); });
-}
-sliderIds.forEach(id=>{
-  const el=document.getElementById(id);
-  if(el) el.addEventListener('input', scheduleRebuild);
-});
-
-updateLabels();
-updateVisibility();
-rebuildAll();
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>rebuildAll());
-</script>
+<script src="SealS.obfuscated.js"></script>
 </body>
 </html>
