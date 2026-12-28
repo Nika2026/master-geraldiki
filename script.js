@@ -204,5 +204,23 @@ if (form) {
     });
   });
 }
+  /* ---------- Фоновая музыка ---------- */
+var soundToggle = document.getElementById('soundToggle');
+var bgMusic = document.getElementById('bgMusic');
+if (soundToggle && bgMusic) {
+  soundToggle.addEventListener('click', function () {
+    if (bgMusic.paused) {
+      bgMusic.play().then(function () {
+        soundToggle.classList.add('is-playing');
+        soundToggle.setAttribute('aria-label', 'Выключить музыку');
+      }).catch(function () {});
+    } else {
+      bgMusic.pause();
+      soundToggle.classList.remove('is-playing');
+      soundToggle.setAttribute('aria-label', 'Включить музыку');
+    }
+  });
+}
+  
 
 })();
