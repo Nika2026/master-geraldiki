@@ -188,48 +188,86 @@
     <section class="section section--alt" id="portfolio">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow">Портфолио</p>
-          <h2 class="section__title">Избранные работы</h2>
-          <p class="section__desc">Каждый проект — это история заказчика, переведённая на язык геральдики.</p>
-        </div>
+        <p class="eyebrow">Портфолио</p>
+        <h2 class="section__title">Избранные работы</h2>
+        <p class="section__desc">Каждый проект — это история заказчика, переведённая на язык геральдики.</p>
+      </div>
 
-        <div class="portfolio__grid">
-          <article class="work reveal">
-            <div class="work__media">
-              <img src="assets/work-1.jpg" alt="Герб семьи К." loading="lazy" onerror="this.remove()">
-            </div>
+      <!-- Направление 1: Гербы -->
+      <div class="carousel-block reveal" data-direction="gerby">
+        <div class="carousel-block__head">
+          <h3 class="carousel-block__title">Гербы</h3>
+          <div class="carousel-block__nav">
+            <button class="carousel-btn" data-prev aria-label="Назад">‹</button>
+            <button class="carousel-btn" data-next aria-label="Вперёд">›</button>
+          </div>
+        </div>
+        <div class="carousel" data-track>
+          <a class="work" href="case.html?id=gerb-k">
+            <div class="work__media"><img src="assets/work-1.jpg" alt="Герб семьи К." loading="lazy"></div>
             <div class="work__body">
               <p class="work__tag">Герб · блазон</p>
-              <h3 class="work__title">Герб семьи К.</h3>
-              <p class="work__text">Серебро и червлень, щит французской формы, нашлемник с фигурой.</p>
+              <h4 class="work__title">Герб семьи К.</h4>
+              <p class="work__text">Серебро и червлень, щит французской формы.</p>
             </div>
-          </article>
-
-          <article class="work reveal">
-            <div class="work__media">
-              <img src="assets/work-2.jpg" alt="Выжимная печать общины" loading="lazy" onerror="this.remove()">
-            </div>
+          </a>
+          <a class="work" href="case.html?id=gerb-2">
+            <div class="work__media"><img src="assets/work-1.jpg" alt="Герб рода Л." loading="lazy"></div>
             <div class="work__body">
-              <p class="work__tag">Печать · тиснение</p>
-              <h3 class="work__title">Печать общины</h3>
-              <p class="work__text">Рельефная выжимная печать, латунь, диаметр 40 мм, макет с допусками.</p>
+              <p class="work__tag">Герб · блазон</p>
+              <h4 class="work__title">Герб рода Л.</h4>
+              <p class="work__text">Лазурь и золото, нашлемник с фигурой.</p>
             </div>
-          </article>
-
-          <article class="work reveal">
-            <div class="work__media">
-              <img src="assets/work-3.jpg" alt="Гербовый бланк" loading="lazy" onerror="this.remove()">
-            </div>
-            <div class="work__body">
-              <p class="work__tag">Бланк · защита</p>
-              <h3 class="work__title">Гербовый бланк</h3>
-              <p class="work__text">Титульный лист с тангирной сеткой, гильош-рамкой и местом под печать.</p>
-            </div>
-          </article>
+          </a>
+          <!-- добавьте ещё карточки -->
         </div>
       </div>
-    </section>
 
+      <!-- Направление 2: Печати -->
+      <div class="carousel-block reveal" data-direction="pechati">
+        <div class="carousel-block__head">
+          <h3 class="carousel-block__title">Печати</h3>
+          <div class="carousel-block__nav">
+            <button class="carousel-btn" data-prev aria-label="Назад">‹</button>
+            <button class="carousel-btn" data-next aria-label="Вперёд">›</button>
+          </div>
+        </div>
+        <div class="carousel" data-track>
+          <a class="work" href="case.html?id=pechat-obshiny">
+            <div class="work__media"><img src="assets/work-2.jpg" alt="Печать общины" loading="lazy"></div>
+            <div class="work__body">
+              <p class="work__tag">Печать · тиснение</p>
+              <h4 class="work__title">Печать общины</h4>
+              <p class="work__text">Выжимная печать, латунь, 40 мм.</p>
+            </div>
+          </a>
+          <!-- добавьте ещё -->
+        </div>
+      </div>
+
+    <!-- Направление 3: Бланки -->
+    <div class="carousel-block reveal" data-direction="blanki">
+      <div class="carousel-block__head">
+        <h3 class="carousel-block__title">Бланки</h3>
+        <div class="carousel-block__nav">
+          <button class="carousel-btn" data-prev aria-label="Назад">‹</button>
+          <button class="carousel-btn" data-next aria-label="Вперёд">›</button>
+        </div>
+      </div>
+      <div class="carousel" data-track>
+        <a class="work" href="case.html?id=blank-gerb">
+          <div class="work__media"><img src="assets/work-3.jpg" alt="Гербовый бланк" loading="lazy"></div>
+          <div class="work__body">
+            <p class="work__tag">Бланк · защита</p>
+            <h4 class="work__title">Гербовый бланк</h4>
+            <p class="work__text">Тангирная сетка, гильош-рамка.</p>
+          </div>
+        </a>
+        <!-- добавьте ещё -->
+      </div>
+    </div>
+  </div>
+</section>
     <section class="section" id="courses">
       <div class="container">
         <div class="section__head reveal">
