@@ -1,22 +1,10 @@
-document.querySelectorAll('.carousel-block').forEach(function (block) {
-  var track = block.querySelector('[data-track]');
-  var prev = block.querySelector('[data-prev]');
-  var next = block.querySelector('[data-next]');
-  if (!track) return;
-  var step = function () {
-    var card = track.querySelector('.work');
-    return card ? card.offsetWidth + 18 : 300;
-  };
-  if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-  if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
-});
-
 (function () {
   'use strict';
+
   var root = document.documentElement;
   root.classList.add('js');
 
-  /* Тема */
+  /* ---------- Тема ---------- */
   var themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
@@ -26,35 +14,45 @@ document.querySelectorAll('.carousel-block').forEach(function (block) {
     });
   }
 
-  /* Меню */
+  /* ---------- Мобильное меню ---------- */
   var burger = document.getElementById('burger');
   var nav = document.getElementById('nav');
+
   function closeMenu() {
     if (!nav || !burger) return;
     nav.classList.remove('is-open');
     burger.classList.remove('is-active');
     burger.setAttribute('aria-expanded', 'false');
   }
+
   if (burger && nav) {
     burger.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       burger.classList.toggle('is-active', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    nav.querySelectorAll('a').forEach(function (l) { l.addEventListener('click', closeMenu); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900) closeMenu(); });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) closeMenu();
+    });
   }
 
-  /* Хедер */
+  /* ---------- Тень хедера ---------- */
   var header = document.getElementById('header');
   if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* Reveal */
+  /* ---------- Reveal ---------- */
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -70,7 +68,25 @@ document.querySelectorAll('.carousel-block').forEach(function (block) {
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* Форма: Web3Forms + Google Sheets CRM */
+  /* ---------- Карусели в портфолио ---------- */
+  document.querySelectorAll('.carousel-block').forEach(function (block) {
+    var track = block.querySelector('[data-track]');
+    var prev = block.querySelector('[data-prev]');
+    var next = block.querySelector('[data-next]');
+    if (!track) return;
+    var step = function () {
+      var card = track.querySelector('.work');
+      return card ? card.offsetWidth + 18 : 300;
+    };
+    if (prev) prev.addEventListener('click', function () {
+      track.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    if (next) next.addEventListener('click', function () {
+      track.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- Форма: Web3Forms + Google Sheets CRM ---------- */
   var WEB3FORMS_KEY = 'a8e48c35-dbb4-4144-a528-f3d7111f1f4c';
   var CRM_WEBHOOK_URL = 'ВСТАВЬТЕ_URL_CRM_ВЕБХУКА';
 
