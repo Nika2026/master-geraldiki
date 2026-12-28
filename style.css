@@ -683,6 +683,25 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   inset: 0;
 }
 
+.gift-banner .btn--cream {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  background: #f6e8d2;
+  color: #5a1318;
+  border-radius: 10px;          /* как у остальных кнопок */
+  padding: 14px 30px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+  border: 1px solid rgba(201, 162, 75, .5);
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+.gift-banner .btn--cream:hover {
+  transform: translateY(-2px);
+  background: #fff3e0;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .28);
+}
+
 @media (max-width: 900px) {
   .gift-banner {
     grid-template-columns: 1fr;
