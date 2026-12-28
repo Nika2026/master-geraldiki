@@ -729,3 +729,10 @@ html[data-theme="dark"] body {
   .product { flex-direction: column; align-items: flex-start; }
   .product .btn { width: 100%; }
 }
+:root {
+  --navy: #1f2a44;
+}
+html[data-theme="dark"] {
+  --navy: #8fa3c8;
+}
+
