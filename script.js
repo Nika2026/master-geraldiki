@@ -1,132 +1,3 @@
-(function () {
-  'use strict';
-
-  var root = document.documentElement;
-  document.documentElement.classList.add('js');
-
-  /* ---------- Тема ---------- */
-  var themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-  }
-
-  /* ---------- Мобильное меню ---------- */
-  var burger = document.getElementById('burger');
-  var nav = document.getElementById('nav');
-
-  function closeMenu() {
-    if (!nav || !burger) return;
-    nav.classList.remove('is-open');
-    burger.classList.remove('is-active');
-    burger.setAttribute('aria-expanded', 'false');
-  }
-
-  if (burger && nav) {
-    burger.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      burger.classList.toggle('is-active', open);
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-
-    nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeMenu();
-    });
-
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) closeMenu();
-    });
-  }
-
-  /* ---------- Тень хедера при скролле ---------- */
-  var header = document.getElementById('header');
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle('is-scrolled', window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  /* ---------- Плавное появление блоков ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* ---------- Форма заявки ---------- */
-  var form = document.getElementById('leadForm');
-  var status = document.getElementById('formStatus');
-
-  if (form) {
-    var nameInput = form.elements['name'];
-    var contactInput = form.elements['contact'];
-    var consentInput = form.elements['consent'];
-
-    function markField(input, invalid) {
-      var wrapper = input.closest('.field') || input.closest('.checkbox');
-      if (wrapper) wrapper.classList.toggle('is-invalid', invalid);
-    }
-
-    [nameInput, contactInput].forEach(function (input) {
-      input.addEventListener('input', function () {
-        if (input.value.trim()) markField(input, false);
-      });
-    });
-
-    consentInput.addEventListener('change', function () {
-      if (consentInput.checked) markField(consentInput, false);
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      var valid = true;
-
-      if (!nameInput.value.trim()) { markField(nameInput, true); valid = false; }
-      if (!contactInput.value.trim()) { markField(contactInput, true); valid = false; }
-      if (!consentInput.checked) { markField(consentInput, true); valid = false; }
-
-      if (!valid) {
-        status.className = 'form__status is-error';
-        status.textContent = 'Пожалуйста, заполните обязательные поля и подтвердите согласие.';
-        return;
-      }
-
-      /* ---------------------------------------------------------
-         ЗДЕСЬ будет отправка заявки.
-         Варианты:
-         1) POST на бэкенд Amvera (Node/Python), который пересылает в Telegram-бот.
-         2) Простой вариант: fetch к Telegram Bot API через свой прокси.
-         Пока — демо-режим без сети.
-         --------------------------------------------------------- */
-
-      status.className = 'form__status is-success';
-      status.textContent = 'Спасибо! Заявка отправлена. Я свяжусь с вами в течение рабочего дня.';
-      form.reset();
-      if (typeof ym === 'function') {
-        ym(116070326, 'reachGoal', 'lead_submit');
-      }
-    });
-  }
-})();
 document.querySelectorAll('.carousel-block').forEach(function (block) {
   var track = block.querySelector('[data-track]');
   var prev = block.querySelector('[data-prev]');
@@ -143,7 +14,7 @@ document.querySelectorAll('.carousel-block').forEach(function (block) {
 (function () {
   'use strict';
   var root = document.documentElement;
-  document.documentElement.classList.add('js');
+  root.classList.add('js');
 
   /* Тема */
   var themeToggle = document.getElementById('themeToggle');
@@ -199,9 +70,8 @@ document.querySelectorAll('.carousel-block').forEach(function (block) {
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* ===== Форма: Web3Forms + Google Sheets CRM ===== */
+  /* Форма: Web3Forms + Google Sheets CRM */
   var WEB3FORMS_KEY = 'a8e48c35-dbb4-4144-a528-f3d7111f1f4c';
-  // URL отдельного Apps Script-вебхука для CRM (см. инструкцию ниже)
   var CRM_WEBHOOK_URL = 'ВСТАВЬТЕ_URL_CRM_ВЕБХУКА';
 
   var form = document.getElementById('tg-form');
@@ -253,7 +123,6 @@ document.querySelectorAll('.carousel-block').forEach(function (block) {
         statusEl.textContent = 'Отправляю…';
       }
 
-      /* 1) Web3Forms — письмо на почту */
       var w3 = new FormData();
       w3.append('access_key', WEB3FORMS_KEY);
       w3.append('from_name', 'Мастерская Геральдики');
@@ -266,7 +135,6 @@ document.querySelectorAll('.carousel-block').forEach(function (block) {
         .then(function (r) { return r.json(); })
         .catch(function () { return { success: false }; });
 
-      /* 2) Google Sheets CRM — дублируем (если URL задан) */
       var sendCRM = Promise.resolve({ success: true });
       if (CRM_WEBHOOK_URL && CRM_WEBHOOK_URL.indexOf('ВСТАВЬТЕ') !== 0) {
         sendCRM = fetch(CRM_WEBHOOK_URL, {
@@ -286,7 +154,6 @@ document.querySelectorAll('.carousel-block').forEach(function (block) {
 
       Promise.all([sendWeb3, sendCRM]).then(function (results) {
         var web3Ok = results[0] && results[0].success;
-        // Если Web3Forms не сработал, но CRM сохранила — считаем успехом
         if (web3Ok || (results[1] && results[1].success)) {
           if (typeof ym === 'function') ym(116070326, 'reachGoal', 'lead_submit');
           if (statusEl) {
@@ -305,4 +172,3 @@ document.querySelectorAll('.carousel-block').forEach(function (block) {
     });
   }
 })();
-
