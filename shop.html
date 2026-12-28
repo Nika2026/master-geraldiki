@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин — Ника Алексеева</title>
+  <script>(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .shop-tabs { display:flex; gap:10px; margin:24px 0 32px; flex-wrap:wrap; }
+    .shop-tab { padding:12px 22px; border:1px solid var(--border); border-radius:10px; font-weight:600; color:var(--text-muted); }
+    .shop-tab.is-active { border-color:var(--gold); color:var(--gold); background:var(--gold-soft); }
+    .shop-cats { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-bottom:36px; }
+    .shop-cat { padding:22px 24px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); }
+    .shop-cat h3 { font-family:var(--font-display); font-size:1.3rem; margin-bottom:6px; }
+    .shop-cat p { color:var(--text-muted); font-size:.92rem; }
+    .shop-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    @media(max-width:900px){ .shop-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:640px){ .shop-grid{grid-template-columns:1fr;} .shop-cats{grid-template-columns:1fr;} }
+  </style>
+  <!-- Метрика -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=116070326','ym');
+    ym(116070326,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116070326" style="position:absolute;left:-9999px;" alt=""/></div></noscript>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><svg class="logo__mark" viewBox="0 0 32 36" fill="none"><path d="M16 2 L29 7 V18 C29 26 23 32 16 34 C9 32 3 26 3 18 V7 Z" stroke="currentColor" stroke-width="1.6"/><path d="M16 9 L18.6 14.4 L24.6 15.2 L20.2 19.2 L21.4 25 L16 22.2 L10.6 25 L11.8 19.2 L7.4 15.2 L13.4 14.4 Z" fill="currentColor" opacity=".9"/></svg><span class="logo__text"><strong>Ника Алексеева</strong><small>геральдика · печати · бланки</small></span></a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Магазин</p>
+        <h1 class="section__title">Цифровые товары и инструменты</h1>
+        <p class="section__desc">Выберите категорию — от автоматизации до готовых бланков.</p>
+      </div>
+
+      <div class="shop-tabs" id="shopTabs">
+        <button class="shop-tab is-active" data-tab="auto">Автоматизация</button>
+        <button class="shop-tab" data-tab="ready">Готовые</button>
+      </div>
+
+      <div id="tab-auto">
+        <div class="shop-cats">
+          <a class="shop-cat" href="#gen-pechat"><h3>Генераторы печатей</h3><p>Сургуч, выжимные, защитные.</p></a>
+          <a class="shop-cat" href="#gen-blank"><h3>Генераторы бланков</h3><p>Тангирная сетка, гильош, рамки.</p></a>
+        </div>
+        <h2 class="section__title" id="gen-pechat" style="font-size:1.6rem;">Генераторы печатей</h2>
+        <div class="shop-grid" style="margin-top:18px;">
+          <a class="card" href="product.html?id=surguch"><h3 class="card__title">Сургучная печать из лого</h3><p class="card__text">PNG 1024×1024, настраиваемый край.</p><div class="card__price"><strong>490 ₽</strong></div></a>
+        </div>
+        <h2 class="section__title" id="gen-blank" style="font-size:1.6rem; margin-top:32px;">Генераторы бланков</h2>
+        <div class="shop-grid" style="margin-top:18px;">
+          <a class="card" href="product.html?id=blank-gen"><h3 class="card__title">Генератор бланка</h3><p class="card__text">Тангирная сетка и гильош.</p><div class="card__price"><strong>790 ₽</strong></div></a>
+        </div>
+      </div>
+
+      <div id="tab-ready" hidden>
+        <div class="shop-cats">
+          <a class="shop-cat" href="#ready-blanki"><h3>Бланки</h3><p>Готовые PDF-макеты.</p></a>
+          <a class="shop-cat" href="#ready-shrift"><h3>Шрифты</h3><p>Каллиграфия и антиква.</p></a>
+        </div>
+        <h2 class="section__title" id="ready-blanki" style="font-size:1.6rem;">Бланки</h2>
+        <div class="shop-grid" style="margin-top:18px;">
+          <a class="card" href="product.html?id=blank-pdf"><h3 class="card__title">Гербовый бланк (PDF)</h3><p class="card__text">Титульный лист.</p><div class="card__price"><strong>490 ₽</strong></div></a>
+        </div>
+        <h2 class="section__title" id="ready-shrift" style="font-size:1.6rem; margin-top:32px;">Шрифты</h2>
+        <div class="shop-grid" style="margin-top:18px;">
+          <a class="card" href="product.html?id=font-kalligraf"><h3 class="card__title">Каллиграфический шрифт</h3><p class="card__text">Для девизов и бланков.</p><div class="card__price"><strong>990 ₽</strong></div></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container footer__inner"><p>© 2026 Ника Алексеева.</p></div></footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.shop-tab');
+    const panes = { auto: document.getElementById('tab-auto'), ready: document.getElementById('tab-ready') };
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('is-active'));
+      t.classList.add('is-active');
+      Object.values(panes).forEach(p => p.hidden = true);
+      panes[t.dataset.tab].hidden = false;
+    }));
+  </script>
+</body>
+</html>
