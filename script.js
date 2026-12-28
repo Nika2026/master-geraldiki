@@ -204,13 +204,32 @@ if (form) {
     });
   });
 }
-  /* ---------- Фоновая музыка ---------- */
+/* ---------- Фоновая музыка: запуск по первому жесту ---------- */
 var soundToggle = document.getElementById('soundToggle');
 var bgMusic = document.getElementById('bgMusic');
+var musicStarted = false;
+
+function startMusic() {
+  if (!bgMusic || musicStarted) return;
+  bgMusic.volume = 0.35;
+  bgMusic.play().then(function () {
+    musicStarted = true;
+    if (soundToggle) {
+      soundToggle.classList.add('is-playing');
+      soundToggle.setAttribute('aria-label', 'Выключить музыку');
+    }
+    document.removeEventListener('click', startMusic);
+    document.removeEventListener('touchstart', startMusic);
+    document.removeEventListener('keydown', startMusic);
+  }).catch(function () {});
+}
+
 if (soundToggle && bgMusic) {
-  soundToggle.addEventListener('click', function () {
+  soundToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
     if (bgMusic.paused) {
       bgMusic.play().then(function () {
+        musicStarted = true;
         soundToggle.classList.add('is-playing');
         soundToggle.setAttribute('aria-label', 'Выключить музыку');
       }).catch(function () {});
@@ -220,7 +239,9 @@ if (soundToggle && bgMusic) {
       soundToggle.setAttribute('aria-label', 'Включить музыку');
     }
   });
-}
-  
 
-})();
+  /* Автозапуск по первому клику/касанию/клавише */
+  document.addEventListener('click', startMusic, { once: true });
+  document.addEventListener('touchstart', startMusic, { once: true });
+  document.addEventListener('keydown', startMusic, { once: true });
+}
