@@ -980,3 +980,14 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .gift-banner { border-radius: 20px; padding: 28px 20px; }
   .gift-banner .btn--cream { width: 100%; }
 }
+@media (max-width: 700px) {
+  .oferta-footer-symbols {
+    font-size: .8rem;
+    letter-spacing: .2em;
+    gap: 12px;
+  }
+  .oferta-footer-symbols::before,
+  .oferta-footer-symbols::after {
+    width: 60px;
+  }
+}
