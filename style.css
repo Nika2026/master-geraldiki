@@ -991,3 +991,35 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
     width: 60px;
   }
 }
+/* Мобильная версия: знаки внизу оферты */
+@media (max-width: 700px) {
+  .oferta-footer-symbols {
+    font-size: .78rem;
+    letter-spacing: .18em;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .oferta-footer-symbols::before,
+  .oferta-footer-symbols::after {
+    width: 48px;
+    flex: 0 0 48px;
+  }
+  .oferta-footer-symbols span {
+    padding-left: 0;
+    display: inline-flex;
+    gap: .18em;
+  }
+}
+
+/* Очень узкие экраны: без линий, только знаки */
+@media (max-width: 420px) {
+  .oferta-footer-symbols::before,
+  .oferta-footer-symbols::after {
+    display: none;
+  }
+  .oferta-footer-symbols {
+    justify-content: center;
+    letter-spacing: .3em;
+    font-size: .9rem;
+  }
+}
