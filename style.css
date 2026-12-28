@@ -967,3 +967,16 @@ html[data-theme="dark"] {
   text-transform: uppercase;
   color: var(--gold);
 }
+.case__back,
+.product__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .9rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.case__back:hover,
+.product__back:hover { color: var(--gold); }
