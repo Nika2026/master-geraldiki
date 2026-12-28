@@ -127,4 +127,16 @@
     });
   }
 })();
+document.querySelectorAll('.carousel-block').forEach(function (block) {
+  var track = block.querySelector('[data-track]');
+  var prev = block.querySelector('[data-prev]');
+  var next = block.querySelector('[data-next]');
+  if (!track) return;
+  var step = function () {
+    var card = track.querySelector('.work');
+    return card ? card.offsetWidth + 18 : 300;
+  };
+  if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+});
 
