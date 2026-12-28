@@ -908,3 +908,9 @@ html[data-theme="dark"] {
   margin: 0 auto;
   padding: 48px 24px 88px;
 }
+.case__tag {
+  font-size: .75rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
