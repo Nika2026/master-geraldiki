@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Спасибо — заявка принята | Ника Алексеева</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .thanks {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px;
+      text-align: center;
+    }
+    .thanks__inner { max-width: 560px; }
+    .thanks__mark {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 24px;
+      color: var(--gold);
+    }
+    .thanks h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .thanks p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .thanks__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <svg class="logo__mark" viewBox="0 0 32 36" fill="none" aria-hidden="true">
+          <path d="M16 2 L29 7 V18 C29 26 23 32 16 34 C9 32 3 26 3 18 V7 Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M16 9 L18.6 14.4 L24.6 15.2 L20.2 19.2 L21.4 25 L16 22.2 L10.6 25 L11.8 19.2 L7.4 15.2 L13.4 14.4 Z" fill="currentColor" opacity=".9"/>
+        </svg>
+        <span class="logo__text">
+          <strong>Ника Алексеева</strong>
+          <small>геральдика · печати · бланки</small>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="thanks">
+    <div class="thanks__inner">
+      <svg class="thanks__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M8 12.5l2.5 2.5L16 9.5"/>
+      </svg>
+      <h1>Благодарю за заявку!</h1>
+      <p>Ваше послание передано Мастеру. Я свяжусь с вами в течение рабочего дня. Если хотите ускорить — напишите в Telegram.</p>
+      <div class="thanks__actions">
+        <a class="btn btn--gold" href="https://t.me/alexeyevavv" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn--ghost" href="index.html">На главную</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Ника Алексеева. Тихий суверенитет и воля Рода.</p>
+      <nav class="footer__nav">
+        <a href="https://t.me/blazon_stamp_form" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://vk.com/liveseals" target="_blank" rel="noopener">ВКонтакте</a>
+        <a href="oferta.html">Публичная оферта</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    if (typeof ym === 'function') {
+      ym(116070326, 'reachGoal', 'view_thanks');
+    }
+  </script>
+</body>
+</html>
