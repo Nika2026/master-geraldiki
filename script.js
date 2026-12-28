@@ -85,106 +85,124 @@
       track.scrollBy({ left: step(), behavior: 'smooth' });
     });
   });
+/* ---------- Форма: Web3Forms + Google Sheets CRM ---------- */
+var WEB3FORMS_KEY = 'a8e48c35-dbb4-4144-a528-f3d7111f1f4c';
+var CRM_WEBHOOK_URL = 'ВСТАВЬТЕ_URL_CRM_ВЕБХУКА';
 
-  /* ---------- Форма: Web3Forms + Google Sheets CRM ---------- */
-  var WEB3FORMS_KEY = 'a8e48c35-dbb4-4144-a528-f3d7111f1f4c';
-  var CRM_WEBHOOK_URL = 'ВСТАВЬТЕ_URL_CRM_ВЕБХУКА';
+var form = document.getElementById('tg-form');
+var statusEl = document.getElementById('formStatus');
 
-  var form = document.getElementById('tg-form');
-  var statusEl = document.getElementById('formStatus');
+if (form) {
+  var nameInput = form.elements['name'];
+  var channelInput = form.elements['channel'];
+  var contactInput = form.elements['contact'];
+  var pdInput = form.elements['consent_pd'];
+  var ofertaInput = form.elements['consent_oferta'];
 
-  if (form) {
-    var nameInput = form.elements['name'];
-    var contactInput = form.elements['contact'];
-    var consentInput = form.elements['consent'];
-    var consentLabel = consentInput ? consentInput.closest('.checkbox') : null;
+  function clearInvalid(el) {
+    var wrap = el.closest('.field') || el.closest('.checkbox');
+    if (wrap) wrap.classList.remove('is-invalid');
+  }
 
-    function clearInvalid(el) {
-      var wrap = el.closest('.field') || el.closest('.checkbox');
-      if (wrap) wrap.classList.remove('is-invalid');
-    }
+  [nameInput, contactInput].forEach(function (input) {
+    if (input) input.addEventListener('input', function () { clearInvalid(input); });
+  });
+  [pdInput, ofertaInput].forEach(function (input) {
+    if (input) input.addEventListener('change', function () { clearInvalid(input); });
+  });
 
-    [nameInput, contactInput].forEach(function (input) {
-      if (input) input.addEventListener('input', function () { clearInvalid(input); });
-    });
-    if (consentInput) {
-      consentInput.addEventListener('change', function () { clearInvalid(consentInput); });
-    }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    var ok = true;
+    if (!nameInput.value.trim()) { nameInput.closest('.field').classList.add('is-invalid'); ok = false; }
+    if (!contactInput.value.trim()) { contactInput.closest('.field').classList.add('is-invalid'); ok = false; }
+    if (!pdInput.checked) { pdInput.closest('.checkbox').classList.add('is-invalid'); ok = false; }
+    if (!ofertaInput.checked) { ofertaInput.closest('.checkbox').classList.add('is-invalid'); ok = false; }
 
-      var ok = true;
-      if (!nameInput.value.trim()) { nameInput.closest('.field').classList.add('is-invalid'); ok = false; }
-      if (!contactInput.value.trim()) { contactInput.closest('.field').classList.add('is-invalid'); ok = false; }
-      if (consentInput && !consentInput.checked) { consentLabel.classList.add('is-invalid'); ok = false; }
-
-      if (!ok) {
-        if (statusEl) {
-          statusEl.className = 'form__status is-error';
-          statusEl.textContent = 'Заполните обязательные поля и подтвердите согласие с офертой.';
-        }
-        return;
-      }
-
-      var payload = {
-        name: nameInput.value.trim(),
-        contact: contactInput.value.trim(),
-        message: (form.elements['message'].value || '').trim(),
-        source: 'site'
-      };
-
+    if (!ok) {
       if (statusEl) {
-        statusEl.className = 'form__status';
-        statusEl.textContent = 'Отправляю…';
+        statusEl.className = 'form__status is-error';
+        statusEl.textContent = 'Заполните обязательные поля, подтвердите согласие на обработку данных и ознакомление с офертой.';
       }
+      return;
+    }
 
-      var w3 = new FormData();
-      w3.append('access_key', WEB3FORMS_KEY);
-      w3.append('from_name', 'Мастерская Геральдики');
-      w3.append('subject', 'Новая заявка с сайта');
-      w3.append('name', payload.name);
-      w3.append('contact', payload.contact);
-      w3.append('message', payload.message + (payload.message ? '\n\n' : '') + 'Источник: ' + payload.source);
+    var params = new URLSearchParams(location.search);
+    var payload = {
+      name: nameInput.value.trim(),
+      channel: channelInput ? channelInput.value : 'other',
+      contact: contactInput.value.trim(),
+      message: (form.elements['message'].value || '').trim(),
+      source: 'site',
+      page_url: location.href,
+      referrer: document.referrer || '',
+      utm_source: params.get('utm_source') || '',
+      utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      consent_pd: true,
+      consent_oferta: true
+    };
 
-      var sendWeb3 = fetch('https://api.web3forms.com/submit', { method: 'POST', body: w3 })
+    if (statusEl) {
+      statusEl.className = 'form__status';
+      statusEl.textContent = 'Отправляю…';
+    }
+
+    var w3 = new FormData();
+    w3.append('access_key', WEB3FORMS_KEY);
+    w3.append('from_name', 'Мастерская Геральдики');
+    w3.append('subject', 'Новая заявка с сайта');
+    w3.append('name', payload.name);
+    w3.append('contact', payload.contact);
+    w3.append('channel', payload.channel);
+    w3.append('message', payload.message + (payload.message ? '\n\n' : '') + 'Источник: ' + payload.source + '\nСтраница: ' + payload.page_url);
+
+    var sendWeb3 = fetch('https://api.web3forms.com/submit', { method: 'POST', body: w3 })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { success: false }; });
+
+    var sendCRM = Promise.resolve({ success: true });
+    if (CRM_WEBHOOK_URL && CRM_WEBHOOK_URL.indexOf('ВСТАВЬТЕ') !== 0) {
+      sendCRM = fetch(CRM_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          action: 'site_lead',
+          name: payload.name,
+          channel: payload.channel,
+          contact: payload.contact,
+          message: payload.message,
+          source: payload.source,
+          page_url: payload.page_url,
+          referrer: payload.referrer,
+          utm_source: payload.utm_source,
+          utm_medium: payload.utm_medium,
+          utm_campaign: payload.utm_campaign
+        }).toString()
+      })
         .then(function (r) { return r.json(); })
         .catch(function () { return { success: false }; });
+    }
 
-      var sendCRM = Promise.resolve({ success: true });
-      if (CRM_WEBHOOK_URL && CRM_WEBHOOK_URL.indexOf('ВСТАВЬТЕ') !== 0) {
-        sendCRM = fetch(CRM_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            action: 'site_lead',
-            name: payload.name,
-            contact: payload.contact,
-            message: payload.message,
-            source: payload.source
-          }).toString()
-        })
-          .then(function (r) { return r.json(); })
-          .catch(function () { return { success: false }; });
-      }
-
-      Promise.all([sendWeb3, sendCRM]).then(function (results) {
-        var web3Ok = results[0] && results[0].success;
-        if (web3Ok || (results[1] && results[1].success)) {
-          if (typeof ym === 'function') ym(116070326, 'reachGoal', 'lead_submit');
-          if (statusEl) {
-            statusEl.className = 'form__status is-success';
-            statusEl.textContent = 'Благодарю! Заявка передана Мастеру.';
-          }
-          form.reset();
-          setTimeout(function () { window.location.href = 'thanks.html'; }, 800);
-        } else {
-          if (statusEl) {
-            statusEl.className = 'form__status is-error';
-            statusEl.textContent = 'Не удалось отправить заявку. Напишите в Telegram @alexeyevavv.';
-          }
+    Promise.all([sendWeb3, sendCRM]).then(function (results) {
+      var web3Ok = results[0] && results[0].success;
+      if (web3Ok || (results[1] && results[1].success)) {
+        if (typeof ym === 'function') ym(116070326, 'reachGoal', 'lead_submit');
+        if (statusEl) {
+          statusEl.className = 'form__status is-success';
+          statusEl.textContent = 'Благодарю! Заявка передана Мастеру.';
         }
-      });
+        form.reset();
+        setTimeout(function () { window.location.href = 'thanks.html'; }, 800);
+      } else {
+        if (statusEl) {
+          statusEl.className = 'form__status is-error';
+          statusEl.textContent = 'Не удалось отправить заявку. Напишите в Telegram @alexeyevavv.';
+        }
+      }
     });
-  }
+  });
+}
+
 })();
