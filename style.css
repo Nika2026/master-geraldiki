@@ -90,6 +90,31 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 ul { list-style: none; }
 ::selection { background: var(--gold); color: #14100a; }
 
+/* ---------- Back button ---------- */
+.back-btn { padding: 10px 18px; font-size: .88rem; }
+
+/* ---------- Mucic button ---------- */
+.sound-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(15, 35, 30, .85);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+  transition: transform var(--transition), background var(--transition);
+}
+.sound-toggle:hover { transform: scale(1.06); }
+.sound-toggle.is-playing { background: var(--gold); color: #0e1a16; }
+
+/* ---------- Container ---------- */
 .container {
   width: 100%;
   max-width: var(--container);
