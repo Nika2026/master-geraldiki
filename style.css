@@ -840,3 +840,19 @@ html[data-theme="dark"] {
   .gift-banner { border-radius: 20px; padding: 28px 20px; }
   .gift-banner .btn--cream { width: 100%; }
 }
+.checkbox {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: .85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.checkbox input {
+  width: 18px; height: 18px; margin-top: 2px;
+  accent-color: var(--gold); flex: none;
+}
+.checkbox a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.checkbox.is-invalid { color: #c0392b; }
+
