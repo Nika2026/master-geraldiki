@@ -686,14 +686,21 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 @media (max-width: 900px) {
   .gift-banner {
     grid-template-columns: 1fr;
-    padding: 18px;
-    gap: 18px;
+    padding: 0;
+    gap: 0;
+    min-height: 0;
   }
-  .gift-banner__media { margin: 5px 0 0; order: -1; }
+  .gift-banner__body { padding: 24px 18px 18px; }
+  .gift-banner__media {
+    margin: 0 5px 5px 5px;
+    order: -1;
+    min-height: 220px;
+  }
 }
 @media (max-width: 560px) {
-  .gift-banner { border-radius: 12px; padding: 14px; }
-  .gift-banner .btn--cream { width: 100%; }
+  .gift-banner { border-radius: 12px; }
+  .gift-banner__body { padding: 18px 14px 14px; }
+  .gift-banner__media { min-height: 180px; }
 }
 
 /* ---------- About ---------- */
