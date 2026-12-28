@@ -571,22 +571,24 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .product__price { margin-top: 14px; color: var(--gold); font-weight: 600; }
 
 /* ---------- Подарочный баннер ---------- */
+/* ---------- Подарочный баннер ---------- */
 .gift-banner {
   position: relative;
   overflow: hidden;
   border-radius: 14px;
   background: linear-gradient(135deg, #5a1318 0%, #6e1a20 55%, #4a0f13 100%);
   color: #f4ead8;
-  padding: 24px;
+  padding: 0;
   display: grid;
   grid-template-columns: 1.05fr .95fr;
-  gap: 24px;
+  gap: 0;
   align-items: stretch;
   margin: 24px 0;
   box-shadow: 0 30px 80px rgba(60, 10, 15, .25);
+  min-height: 360px;
 }
 
-/* Золотая градиентная рамка у баннера */
+/* Золотая градиентная рамка */
 .gift-banner::before {
   content: '';
   position: absolute;
@@ -601,23 +603,26 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
           mask-composite: exclude;
   pointer-events: none;
   opacity: .85;
+  z-index: 3;
 }
 
-/* Мягкое золотое свечение */
+/* Золотое свечение */
 .gift-banner::after {
   content: '';
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 85% 20%, rgba(255, 220, 150, .12), transparent 45%);
   pointer-events: none;
+  z-index: 1;
 }
 
 .gift-banner__body {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 40px 28px 40px 44px;
 }
 
 .gift-banner__eyebrow {
@@ -643,27 +648,16 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .gift-banner p + p { margin-top: 10px; font-size: .92rem; color: #d9c2a3; }
 .gift-banner__actions { margin-top: 24px; }
 
-.gift-banner .btn--cream {
-  background: #f6e8d2;
-  color: #5a1318;
-  border-radius: 999px;
-  padding: 16px 34px;
-  font-weight: 600;
-  letter-spacing: .04em;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
-}
-.gift-banner .btn--cream:hover { transform: translateY(-2px); background: #fff3e0; }
-
-/* Картинка: 5px от краёв баннера, меньше скругление, золотая рамка */
+/* Картинка: 5px со всех сторон, не врезается */
 .gift-banner__media {
   position: relative;
-  z-index: 1;
-  margin: 5px;
+  z-index: 2;
+  margin: 5px 5px 5px 0;
   border-radius: 10px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  align-self: stretch;
   background: linear-gradient(135deg, #3a0c10, #1f0507);
+  min-height: 280px;
+  align-self: stretch;
 }
 .gift-banner__media::before {
   content: '';
@@ -685,6 +679,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   height: 100%;
   object-fit: cover;
   display: block;
+  position: absolute;
+  inset: 0;
 }
 
 @media (max-width: 900px) {
