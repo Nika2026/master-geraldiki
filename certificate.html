@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подарочный сертификат — Ника Алексеева</title>
+  <script>(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cert { max-width: 960px; margin: 0 auto; padding: 48px 24px 88px; }
+    .cert__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+    .cert__info h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 10px 0 16px;
+    }
+    .cert__info p { color: var(--text-muted); line-height: 1.7; }
+    .cert__list { margin-top: 20px; display: grid; gap: 10px; }
+    .cert__list li {
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: .93rem;
+      line-height: 1.55;
+    }
+    .cert__list strong { color: var(--gold); }
+    .cert__form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+    }
+    .cert__form h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .cert__form .field { display: grid; gap: 8px; }
+    .cert__form label { font-size: .85rem; color: var(--text-muted); }
+    .cert__form input,
+    .cert__form select,
+    .cert__form textarea {
+      width: 100%;
+      padding: 13px 15px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font: inherit;
+      font-size: .95rem;
+    }
+    .cert__form input:focus,
+    .cert__form select:focus,
+    .cert__form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+    .cert__form textarea { resize: vertical; min-height: 100px; }
+    .cert__form .checkbox {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: .85rem; color: var(--text-muted); line-height: 1.5;
+    }
+    .cert__form .checkbox input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--gold); flex: none; }
+    .cert__form .checkbox a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+    .cert__form .btn { width: 100%; }
+    .cert__status { display: none; padding: 14px 16px; border-radius: 10px; font-size: .92rem; }
+    .cert__status.is-success { display: block; background: rgba(76,175,80,.12); border: 1px solid rgba(76,175,80,.4); color: #6fcf7a; }
+    .cert__status.is-error { display: block; background: rgba(192,57,43,.12); border: 1px solid rgba(192,57,43,.4); color: #e05a4b; }
+    @media (max-width: 800px) {
+      .cert__grid { grid-template-columns: 1fr; }
+      .cert__form { padding: 22px; }
+    }
+  </style>
+  <!-- Метрика -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=116070326','ym');
+    ym(116070326,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116070326" style="position:absolute;left:-9999px;" alt=""/></div></noscript>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" aria-label="На главную">
+      <svg class="logo__mark" viewBox="0 0 32 36" fill="none" aria-hidden="true">
+        <path d="M16 2 L29 7 V18 C29 26 23 32 16 34 C9 32 3 26 3 18 V7 Z" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M16 9 L18.6 14.4 L24.6 15.2 L20.2 19.2 L21.4 25 L16 22.2 L10.6 25 L11.8 19.2 L7.4 15.2 L13.4 14.4 Z" fill="currentColor" opacity=".9"/>
+      </svg>
+      <span class="logo__text"><strong>Ника Алексеева</strong><small>геральдика · печати · бланки</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="index.html#services">Услуги</a>
+      <a href="index.html#portfolio">Портфолио</a>
+      <a href="index.html#courses">Курсы</a>
+      <a href="shop.html">Магазин</a>
+      <a href="gifts.html">Подарки</a>
+      <a href="index.html#about">Обо мне</a>
+      <a href="index.html#contact">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a href="index.html#contact" class="btn btn--gold header__cta">Заявка</a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main class="cert">
+  <a class="case__back" href="gifts.html">← Все подарки</a>
+
+  <div class="cert__grid">
+    <div class="cert__info">
+      <p class="eyebrow">Подарочный сертификат</p>
+      <h1>Подарок с историей семьи</h1>
+      <p>Сертификат геральдической мастерской — это право создать свой семейный герб, родовую печать или пройти путь к своей Книге Рода. Пришлю PDF с сургучной печатью в день оформления.</p>
+      <ul class="cert__list">
+        <li><strong>«Знак дома»</strong> — семейный герб + экслибрис + печать: <strong>24 900 ₽</strong> <s>31 000 ₽</s></li>
+        <li><strong>«Полная реликвия»</strong> — герб + экслибрис + печать + бланк + сургучный оттиск: <strong>34 900 ₽</strong> <s>45 000 ₽</s></li>
+        <li><strong>«Наследие»</strong> — герб + экслибрис + печать + бланк + геральдический аудит Рода: <strong>38 900 ₽</strong> <s>49 000 ₽</s></li>
+        <li>Курс «Книги Рода» (тариф «Искатель»): <strong>15 200 ₽</strong> <s>19 000 ₽</s></li>
+        <li>Курс по гербам (3 урока): <strong>4 800 ₽</strong> <s>6 000 ₽</s></li>
+      </ul>
+    </div>
+
+    <form class="cert__form" id="cert-form" novalidate>
+      <h2>Оформить сертификат</h2>
+
+      <div class="field">
+        <label for="c-name">Ваше имя *</label>
+        <input id="c-name" name="name" type="text" required autocomplete="name" placeholder="Как к вам обращаться">
+      </div>
+
+      <div class="field">
+        <label for="c-channel">Как с вами связаться? *</label>
+        <select id="c-channel" name="channel">
+          <option value="telegram">Telegram</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="phone">Телефон</option>
+          <option value="email">Email</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="c-contact">Контакт *</label>
+        <input id="c-contact" name="contact" type="text" required placeholder="@username, телефон или e-mail">
+      </div>
+
+      <div class="field">
+        <label for="c-variant">Какой сертификат интересует?</label>
+        <select id="c-variant" name="variant">
+          <option value="Знак дома">«Знак дома» — 24 900 ₽</option>
+          <option value="Полная реликвия">«Полная реликвия» — 34 900 ₽</option>
+          <option value="Наследие">«Наследие» — 38 900 ₽</option>
+          <option value="Курс Книги Рода">Курс «Книги Рода» — 15 200 ₽</option>
+          <option value="Курс по гербам">Курс по гербам — 4 800 ₽</option>
+          <option value="Другое">Другое / подберём</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="c-message">Пожелания</label>
+        <textarea id="c-message" name="message" rows="4" placeholder="Кому дарите, к какой дате, пожелания по оформлению"></textarea>
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="consent_pd" required>
+        <span>Я даю согласие на обработку персональных данных</span>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" name="consent_oferta" required>
+        <span>Я ознакомлен(а) с <a href="oferta.html" target="_blank" rel="noopener">публичной офертой</a></span>
+      </label>
+
+      <button class="btn btn--gold" type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
+      <p class="cert__status" id="certStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© 2026 Ника Алексеева. Тихий суверенитет и воля Рода.</p>
+    <p class="footer__legal">
+      Самозанятая Алексеева В.В. | ИНН 183471569291 |
+      <a href="oferta.html">Публичная оферта и условия возврата</a> |
+      Связь: <a href="https://t.me/alexeyevavv" target="_blank" rel="noopener">@alexeyevavv</a> |
+      Канал: <a href="https://t.me/blazon_stamp_form" target="_blank" rel="noopener">@blazon_stamp_form</a>
+    </p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(function () {
+  var CERT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxTB2Jnew8t15JdQDvSTMk07BYFtFVBwr73Q9HEC7TRqKOCbMyQ68y9fmBc6Cd4BKxG/exec';
+  var form = document.getElementById('cert-form');
+  var status = document.getElementById('certStatus');
+  if (!form) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var name = form.elements['name'];
+    var contact = form.elements['contact'];
+    var pd = form.elements['consent_pd'];
+    var of = form.elements['consent_oferta'];
+
+    if (!name.value.trim() || !contact.value.trim() || !pd.checked || !of.checked) {
+      status.className = 'cert__status is-error';
+      status.textContent = 'Заполните обязательные поля и подтвердите согласия.';
+      return;
+    }
+
+    var data = new FormData();
+    data.append('name', name.value.trim());
+    data.append('channel', form.elements['channel'].value);
+    data.append('contact', contact.value.trim());
+    data.append('variant', form.elements['variant'].value);
+    data.append('message', form.elements['message'].value.trim());
+    data.append('source', 'site-certificate');
+
+    status.className = 'cert__status';
+    status.textContent = 'Отправляю…';
+
+    fetch(CERT_WEBHOOK, { method: 'POST', body: data })
+      .then(function (r) { return r.text(); })
+      .then(function () {
+        status.className = 'cert__status is-success';
+        status.textContent = 'Благодарю! Заявка на сертификат отправлена. Я свяжусь с вами.';
+        form.reset();
+      })
+      .catch(function () {
+        status.className = 'cert__status is-error';
+        status.textContent = 'Не удалось отправить. Напишите в Telegram @alexeyevavv.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
