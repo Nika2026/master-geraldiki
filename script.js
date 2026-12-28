@@ -121,62 +121,10 @@
       status.className = 'form__status is-success';
       status.textContent = 'Спасибо! Заявка отправлена. Я свяжусь с вами в течение рабочего дня.';
       form.reset();
+      if (typeof ym === 'function') {
+        ym(116070326, 'reachGoal', 'lead_submit');
+      }
     });
   }
 })();
-/* ===== Форма заявки: Web3Forms (ваш рабочий ключ) ===== */
-var form = document.getElementById('tg-form');
-var statusEl = document.getElementById('formStatus');
 
-if (form) {
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var nameInput = form.elements['name'];
-    var contactInput = form.elements['contact'];
-
-    if (!nameInput.value.trim() || !contactInput.value.trim()) {
-      if (statusEl) {
-        statusEl.className = 'form__status is-error';
-        statusEl.textContent = 'Пожалуйста, укажите имя и способ связи.';
-      }
-      return;
-    }
-
-    var formData = new FormData(form);
-    formData.append('access_key', 'a8e48c35-dbb4-4144-a528-f3d7111f1f4c');
-    formData.append('from_name', 'Мастерская Геральдики');
-    formData.append('subject', 'Новая заявка с сайта геральдики');
-
-    if (statusEl) {
-      statusEl.className = 'form__status';
-      statusEl.textContent = 'Отправляю…';
-    }
-
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: formData
-    })
-      .then(function (response) { return response.json(); })
-      .then(function (result) {
-        if (result.success) {
-          if (statusEl) {
-            statusEl.className = 'form__status is-success';
-            statusEl.textContent = 'Благодарю! Ваше послание доставлено Мастеру на почту.';
-          }
-          form.reset();
-        } else {
-          if (statusEl) {
-            statusEl.className = 'form__status is-error';
-            statusEl.textContent = 'Ошибка: ' + (result.message || 'не удалось отправить');
-          }
-        }
-      })
-      .catch(function () {
-        if (statusEl) {
-          statusEl.className = 'form__status is-error';
-          statusEl.textContent = 'Сбой сети. Проверьте интернет и попробуйте ещё раз.';
-        }
-      });
-  });
-}
