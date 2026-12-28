@@ -547,40 +547,69 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .product__text { color: var(--text-muted); line-height: 1.65; max-width: 60ch; }
 .product__price { margin-top: 14px; color: var(--gold); font-weight: 600; }
 
+/* ---------- Подарочный баннер ---------- */
 .gift-banner {
   position: relative;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 14px;
   background: linear-gradient(135deg, #5a1318 0%, #6e1a20 55%, #4a0f13 100%);
   color: #f4ead8;
-  padding: 56px 56px 56px 64px;
+  padding: 24px;
   display: grid;
   grid-template-columns: 1.05fr .95fr;
-  gap: 36px;
-  align-items: center;
+  gap: 24px;
+  align-items: stretch;
   margin: 24px 0;
   box-shadow: 0 30px 80px rgba(60, 10, 15, .25);
 }
+
+/* Золотая градиентная рамка у баннера */
 .gift-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #d9b75e, #8a6a1f, #f6e8d2, #b98f36);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: .85;
+}
+
+/* Мягкое золотое свечение */
+.gift-banner::after {
   content: '';
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 85% 20%, rgba(255, 220, 150, .12), transparent 45%);
   pointer-events: none;
 }
+
+.gift-banner__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .gift-banner__eyebrow {
   font-size: .78rem;
   letter-spacing: .2em;
   text-transform: uppercase;
   color: #e6b96a;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .gift-banner h2 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 600;
   line-height: 1.1;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   color: #fff6e6;
 }
 .gift-banner p {
@@ -588,8 +617,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   line-height: 1.7;
   max-width: 46ch;
 }
-.gift-banner p + p { margin-top: 12px; font-size: .92rem; color: #d9c2a3; }
-.gift-banner__actions { margin-top: 28px; }
+.gift-banner p + p { margin-top: 10px; font-size: .92rem; color: #d9c2a3; }
+.gift-banner__actions { margin-top: 24px; }
+
 .gift-banner .btn--cream {
   background: #f6e8d2;
   color: #5a1318;
@@ -601,15 +631,51 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 .gift-banner .btn--cream:hover { transform: translateY(-2px); background: #fff3e0; }
 
+/* Картинка: 5px от краёв баннера, меньше скругление, золотая рамка */
 .gift-banner__media {
   position: relative;
-  border-radius: 18px;
+  z-index: 1;
+  margin: 5px;
+  border-radius: 10px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border: 1px solid rgba(255, 220, 160, .25);
+  align-self: stretch;
   background: linear-gradient(135deg, #3a0c10, #1f0507);
 }
-.gift-banner__media img { width: 100%; height: 100%; object-fit: cover; }
+.gift-banner__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #d9b75e, #8a6a1f, #f6e8d2, #b98f36);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+.gift-banner__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .gift-banner {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 18px;
+  }
+  .gift-banner__media { margin: 5px 0 0; order: -1; }
+}
+@media (max-width: 560px) {
+  .gift-banner { border-radius: 12px; padding: 14px; }
+  .gift-banner .btn--cream { width: 100%; }
+}
 
 /* ---------- About ---------- */
 .about__inner {
