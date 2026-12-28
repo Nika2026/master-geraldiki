@@ -407,6 +407,12 @@
             <input type="text" id="name" name="name" placeholder="Ваше Имя / Имя Рода" required autocomplete="name">
             <input type="text" id="contact" name="contact" placeholder="Ваш Телеграм / WhatsApp" required>
             <textarea id="message" name="message" rows="5" placeholder="Опишите ваши пожелания"></textarea>
+
+            <label class="checkbox">
+              <input type="checkbox" id="consent" name="consent" required>
+              <span>Я ознакомлен(а) с <a href="oferta.html" target="_blank" rel="noopener">условиями публичной оферты</a> и даю согласие на обработку персональных данных</span>
+            </label>
+
             <button type="submit" class="btn btn--gold">ОТПРАВИТЬ В МАСТЕРСКУЮ</button>
             <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
