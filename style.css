@@ -735,4 +735,33 @@ html[data-theme="dark"] body {
 html[data-theme="dark"] {
   --navy: #8fa3c8;
 }
+.carousel-block { margin-bottom: 40px; }
+.carousel-block__head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.carousel-block__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 600;
+}
+.carousel-block__nav { display: flex; gap: 8px; }
+.carousel-btn {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--border); color: var(--text);
+  font-size: 1.3rem; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: border-color var(--transition), color var(--transition);
+}
+.carousel-btn:hover { border-color: var(--gold); color: var(--gold); }
 
+.carousel {
+  display: flex; gap: 18px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; padding-bottom: 8px;
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > .work {
+  flex: 0 0 clamp(260px, 30%, 320px);
+  scroll-snap-align: start;
+}
