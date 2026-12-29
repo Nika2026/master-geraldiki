@@ -1,5 +1,0 @@
-id,title,subtitle,price,image,badge,description,pay_url,pdf_url,password,status,source
-book_lovushka,Ловушка Суверена,Стратегия Тихой Гавани и защита достоинства Рода в 2026 году,999,bannerLS1.jpg,ХИТ,"Книга PDF + Сборник шаблонов + NFT Silver",https://auth.robokassa.ru/merchant/Invoice/3RtxPkB9IUuGSCG-F5Sm5Q?shp_source=sait_krls&shp_product=book,https://drive.google.com/drive/folders/1_ASo5tI1K5hQilgpJbzpQrtFyFaRRdKF,SILVER,active,site
-stamp_surguch,Сургучная печать,Родовая печать с гербом на сургуче,1500,surguch/surguch_qrcode.png,НОВИНКА,"Печать + инструкция по использованию",https://auth.robokassa.ru/merchant/Invoice/XXXX?shp_source=sait_krls&shp_product=stamp,,,active,site
-gerb,Герб рода,Разработка родового герба,5000,gerb.png,PREMIUM,"Индивидуальная работа + файлы для печати",https://auth.robokassa.ru/merchant/Invoice/YYYY?shp_source=sait_krls&shp_product=gerb,,,active,site
-blank,Бланк свидетельства,Родовой бланк для документов,300,blank.png,"", "PDF-шаблон для печати",https://auth.robokassa.ru/merchant/Invoice/ZZZZ?shp_source=sait_krls&shp_product=blank,,,active,site
