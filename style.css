@@ -11,6 +11,8 @@
   --header-h: 84px;
   --transition: .28s ease;
   --navy: #1f2a44;
+  --gold: #b08d57;
+  --gold-light: #d1b47c;
 }
 
 html[data-theme="dark"] {
@@ -1044,4 +1046,15 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
     letter-spacing: .3em;
     font-size: .9rem;
   }
+}
+.contact-form a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.contact-form a:hover {
+  color: var(--gold-light);
 }
