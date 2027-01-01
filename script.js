@@ -53,20 +53,54 @@
   }
 
   /* ---------- Reveal ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
+ 
+  /* ---------- Reveal ---------- */
+  (function () {
+    var reveals = document.querySelectorAll('.reveal');
+
+    function showAll() {
+      reveals.forEach(function (el) {
+        el.classList.add('is-visible');
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
+    }
+
+    // При отключённой анимации показываем элементы сразу.
+    if (
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      showAll();
+      return;
+    }
+
+    // Если браузер не поддерживает IntersectionObserver,
+    // не оставляем элементы невидимыми.
+    if (!('IntersectionObserver' in window)) {
+      showAll();
+      return;
+    }
+
+    try {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.05,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      reveals.forEach(function (el) {
+        observer.observe(el);
+      });
+
+    } catch (error) {
+      showAll();
+    }
+  })();
 
   /* ---------- Карусели портфолио ---------- */
   document.querySelectorAll('.carousel-block').forEach(function (block) {
