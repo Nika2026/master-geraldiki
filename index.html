@@ -421,48 +421,96 @@
           </ul>
         </div>
 
-     <div class="contact-form reveal">
-      <h3>Оставить заявку Мастеру</h3>
-      <form id="tg-form" novalidate>
-        <div class="field">
-          <label for="name">Ваше имя / Имя Рода</label>
-          <input id="name" name="name" type="text" placeholder="Введите имя" required autocomplete="name">
-        </div>
+<div class="contact-form reveal">
+  <h3>Оставить заявку Мастеру</h3>
 
-        <div class="field">
-          <label for="channel">Как с вами связаться?</label>
-          <select id="channel" name="channel">
-            <option value="telegram">Telegram</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="phone">Телефон</option>
-            <option value="email">Email</option>
-          </select>
-        </div>
+  <form id="tg-form" novalidate>
 
-        <div class="field">
-          <label for="contact">Ваш контакт</label>
-          <input id="contact" name="contact" type="text" placeholder="@username или номер телефона" required>
-        </div>
-
-        <div class="field">
-          <label for="message">Опишите ваши пожелания</label>
-          <textarea id="message" name="message" rows="5" placeholder="Расскажите, что вы хотите заказать..."></textarea>
-        </div>
-
-        <label class="checkbox">
-          <input type="checkbox" id="consent-pd" name="consent_pd" required>
-          <span>Я даю согласие на обработку персональных данных</span>
-        </label>
-
-        <label class="checkbox">
-          <input type="checkbox" id="consent-oferta" name="consent_oferta" required>
-          <span>Я ознакомлен(а) с <a href="oferta.html" target="_blank" rel="noopener">публичной офертой</a></span>
-        </label>
-
-        <button type="submit" class="btn btn--gold">ОТПРАВИТЬ В МАСТЕРСКУЮ</button>
-        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
+    <div class="field">
+      <label for="name">Ваше имя / Имя Рода</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        placeholder="Введите имя"
+        required
+        maxlength="150"
+        autocomplete="name"
+      >
     </div>
+
+    <div class="field">
+      <label for="channel">Как с вами связаться?</label>
+      <select id="channel" name="channel" required>
+        <option value="telegram">Telegram</option>
+        <option value="whatsapp">WhatsApp</option>
+        <option value="phone">Телефон</option>
+        <option value="email">Email</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="contact">Ваш контакт</label>
+      <input
+        id="contact"
+        name="contact"
+        type="text"
+        placeholder="@username или номер телефона"
+        required
+        maxlength="254"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="field">
+      <label for="message">Опишите ваши пожелания</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="5"
+        placeholder="Расскажите, что вы хотите заказать..."
+        required
+        maxlength="10000"
+      ></textarea>
+    </div>
+
+    <label class="checkbox">
+      <input
+        type="checkbox"
+        id="consent-pd"
+        name="consent_pd"
+        required
+      >
+      <span>
+        Я даю согласие на обработку персональных данных
+        в соответствии с
+        <a
+          href="privacy.html"
+          target="_blank"
+          rel="noopener"
+        >Политикой обработки персональных данных</a>.
+      </span>
+    </label>
+
+    <p class="form__note">
+      Отправка заявки не означает заключения договора.
+      Условия приобретения услуг и товаров указаны
+      в <a href="oferta.html" target="_blank" rel="noopener">публичной оферте</a>.
+    </p>
+
+    <button type="submit" class="btn btn--gold">
+      ОТПРАВИТЬ В МАСТЕРСКУЮ
+    </button>
+
+    <p
+      class="form__status"
+      id="formStatus"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+  </form>
+</div>
 
   </main>
 <button class="sound-toggle" id="soundToggle" type="button" aria-label="Включить музыку" title="Фоновая музыка">
