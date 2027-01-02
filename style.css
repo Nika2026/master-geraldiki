@@ -174,10 +174,10 @@ ul { list-style: none; }
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   color: var(--gold);
 }
-.logo__mark { width: 32px; height: 36px; flex: none; }
+.logo__mark { width: 44px; height: 44px; flex: none; }
 .logo__text { display: flex; flex-direction: column; line-height: 1.15; }
 .logo__text strong {
   font-family: var(--font-display);
